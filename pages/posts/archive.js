@@ -152,7 +152,7 @@ export default function Archive() {
   const filtered = SHOWS.filter((show) => {
     const matchYear = yearFilter === "all" || show.year === Number(yearFilter);
     const matchType = typeFilter === "all" || show.type === typeFilter;
-    const q = search.toLowerCase();
+    const q = search.trim().toLowerCase();
     const matchSearch =
       !q ||
       show.title.toLowerCase().includes(q) ||
@@ -185,12 +185,14 @@ export default function Archive() {
       <div style={styles.filters}>
         <input
           type="text"
+          aria-label="Search shows or artists"
           placeholder="Search shows or artists…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           style={styles.searchInput}
         />
         <select
+          aria-label="Filter by year"
           value={yearFilter}
           onChange={(e) => setYearFilter(e.target.value)}
           style={styles.select}
@@ -201,6 +203,7 @@ export default function Archive() {
           ))}
         </select>
         <select
+          aria-label="Filter by type"
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value)}
           style={styles.select}
@@ -210,6 +213,17 @@ export default function Archive() {
             <option key={t} value={t}>{t}</option>
           ))}
         </select>
+        <button
+          type="button"
+          style={styles.select}
+          onClick={() => {
+            setSearch("");
+            setYearFilter("all");
+            setTypeFilter("all");
+          }}
+        >
+          Clear all filters
+        </button>
       </div>
 
       <p style={styles.count}>
