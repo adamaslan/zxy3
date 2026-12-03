@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800"><rect width="1280" height="800" fill="#fff"/>
+<text x="40" y="58" font-size="34" fill="#d11" font-family="Brush Script MT, Brush Script Std, cursive" font-style="italic">Zxy Gallery</text>
+<text x="240" y="148" font-size="44" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Artist Name</text>
+<text x="240" y="180" font-size="18" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >Nationality, 19XX-20XX</text>
+<text x="240" y="218" font-size="15" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Bio</text>
+<text x="290" y="218" font-size="15" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Works</text>
+<text x="360" y="218" font-size="15" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" font-weight="bold">Exhibitions</text>
+<text x="464" y="218" font-size="15" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Press</text>
+<text x="240" y="268" font-size="16" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >2026</text>
+<text x="320" y="268" font-size="16" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Exhibition Title, ZXY Gallery, Brooklyn, NY</text>
+<text x="240" y="302" font-size="16" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >2025</text>
+<text x="320" y="302" font-size="16" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Exhibition Title, Gallery Name, City</text>
+<text x="240" y="336" font-size="16" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >2024</text>
+<text x="320" y="336" font-size="16" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Exhibition Title, Gallery Name, City</text>
+<text x="240" y="370" font-size="16" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >2023</text>
+<text x="320" y="370" font-size="16" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Exhibition Title, Gallery Name, City</text>
+</svg>
