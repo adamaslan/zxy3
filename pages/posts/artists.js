@@ -6,7 +6,7 @@
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { artistCountText, stageCountText, trendingStatusText } from '../../lib/artistDisplay';
+import { artistCountText, stageCountText, trendingStatusText, hasMatchingServerArtists as hasMatchingServerArtistList } from '../../lib/artistDisplay';
 
 const CAREER_STAGES = ['all', 'emerging artist', 'mid-career artist', 'established artist', 'late-career artist'];
 
@@ -122,11 +122,22 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
   const [trending, setTrending] = useState([]);
   const [trendLoading, setTrendLoading] = useState(true);
   const [trendFailed, setTrendFailed] = useState(false);
+  const [trendRetryTick, setTrendRetryTick] = useState(0);
   const [stageCounts, setStageCounts] = useState(
     initialStageCounts || CAREER_STAGES.slice(1).reduce((acc, s) => ({ ...acc, [s]: 0 }), {})
   );
+  const hasMatchingServerArtists = hasMatchingServerArtistList(initialArtists, page, careerFilter, debouncedSearch);
 
   const LIMIT = 24;
+
+  function preserveMatchingServerData() {
+    if (hasMatchingServerArtists) {
+      setArtists(initialArtists);
+      setTotal(totalCount || 0);
+      if (initialStageCounts) setStageCounts(initialStageCounts);
+    }
+    setLoadFailed(!!initialFailed || !hasMatchingServerArtists);
+  }
 
   // Debounce search input
   useEffect(() => {
@@ -158,13 +169,13 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
           if (data.meta?.stageCounts) setStageCounts(data.meta.stageCounts);
           setLoadFailed(false);
         } else {
-          setLoadFailed(true);
+          preserveMatchingServerData();
           setError('Could not load artists. Please try again.');
         }
       })
       .catch(err => {
         if (!active) return;
-        setLoadFailed(true);
+        preserveMatchingServerData();
         setError(err.name === 'AbortError'
           ? 'Loading artists timed out. Please try again.'
           : 'Could not load artists. Please try again.');
@@ -176,6 +187,7 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
 
   // Fetch trending
   useEffect(() => {
+    let active = true;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     setTrendLoading(true);
@@ -183,16 +195,20 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
     fetch(`/api/v2/trending/artists?window=${trendWindow}&limit=10`, { signal: controller.signal })
       .then(r => r.json())
       .then(data => {
+        if (!active) return;
         if (data.status === 'success') {
           setTrending(data.data || []);
         } else {
           setTrendFailed(true);
         }
       })
-      .catch(() => { setTrendFailed(true); })
-      .finally(() => { clearTimeout(timeout); setTrendLoading(false); });
-    return () => { clearTimeout(timeout); controller.abort(); };
-  }, [trendWindow]);
+      .catch(() => { if (active) setTrendFailed(true); })
+      .finally(() => {
+        clearTimeout(timeout);
+        if (active) setTrendLoading(false);
+      });
+    return () => { active = false; clearTimeout(timeout); controller.abort(); };
+  }, [trendWindow, trendRetryTick]);
 
   // Reset page on filter change
   useEffect(() => { setPage(0); }, [debouncedSearch, careerFilter]);
@@ -295,7 +311,7 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
             {/* Grid */}
             {loading ? (
               <div style={{ textAlign: 'center', padding: '3rem', color: '#aaa' }}>Loading...</div>
-            ) : error ? (
+            ) : error && !hasMatchingServerArtists ? (
               <div style={{ textAlign: 'center', padding: '3rem', color: '#888' }}>
                 <p style={{ margin: '0 0 0.75rem' }}>{error}</p>
                 <button
@@ -319,6 +335,15 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
                 }}>
                   {artists.map(a => <ArtistCard key={a.id} artist={a} />)}
                 </div>
+
+                {error && hasMatchingServerArtists && (
+                  <div role="status" style={{ marginTop: '1rem', color: '#888', textAlign: 'center' }}>
+                    <span>{error} </span>
+                    <button onClick={() => setRetryTick(t => t + 1)} style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #ddd', background: '#fff', cursor: 'pointer', color: '#333' }}>
+                      Retry
+                    </button>
+                  </div>
+                )}
 
                 {/* Pagination */}
                 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 12, marginTop: '2rem' }}>
@@ -385,6 +410,10 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
               ) : trendFailed ? (
                 <div style={{ color: '#aaa', fontSize: '0.85rem', textAlign: 'center', padding: '1rem' }}>
                   {trendingStatusText(true)}
+                  <br />
+                  <button onClick={() => setTrendRetryTick(t => t + 1)} style={{ marginTop: 8, padding: '5px 10px', borderRadius: 6, border: '1px solid #ddd', background: '#fff', cursor: 'pointer', color: '#555' }}>
+                    Retry
+                  </button>
                 </div>
               ) : trending.length === 0 ? (
                 <div style={{ color: '#aaa', fontSize: '0.85rem', textAlign: 'center', padding: '1rem' }}>

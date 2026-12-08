@@ -6,7 +6,7 @@
  * empty database ("0 artists in the database").
  */
 
-const { artistCountText, stageCountText, trendingStatusText } = require('../../lib/artistDisplay');
+const { artistCountText, stageCountText, trendingStatusText, hasMatchingServerArtists } = require('../../lib/artistDisplay');
 
 describe('artistCountText', () => {
   it('reports unavailable when the load failed', () => {
@@ -48,5 +48,19 @@ describe('trendingStatusText - unavailable vs verified empty', () => {
 
   test('successful empty load keeps the verified no-data message', () => {
     expect(trendingStatusText(false)).toBe('No trending data yet.');
+  });
+});
+
+describe('hasMatchingServerArtists', () => {
+  const artists = [{ id: 'artist-1' }];
+
+  it('allows SSR artists to remain visible after a failed refresh on the default view', () => {
+    expect(hasMatchingServerArtists(artists, 0, 'all', '')).toBe(true);
+  });
+
+  it('does not show stale SSR artists for a filtered view', () => {
+    expect(hasMatchingServerArtists(artists, 0, 'emerging artist', '')).toBe(false);
+    expect(hasMatchingServerArtists(artists, 0, 'all', 'search')).toBe(false);
+    expect(hasMatchingServerArtists(artists, 1, 'all', '')).toBe(false);
   });
 });

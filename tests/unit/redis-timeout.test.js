@@ -42,13 +42,15 @@ afterEach(() => {
 
 describe('Redis resilience timeouts', () => {
   it('returns null when connect() hangs instead of stalling forever', async () => {
-    createClient.mockReturnValue(fakeClient({ connect: jest.fn(NEVER) }));
+    const client = fakeClient({ connect: jest.fn(NEVER) });
+    createClient.mockReturnValue(client);
 
     const start = Date.now();
     const value = await redis.get('k');
 
     expect(value).toBeNull();
     expect(Date.now() - start).toBeLessThan(2000);
+    expect(client.disconnect).toHaveBeenCalledTimes(1);
   });
 
   it('retries a fresh connection after a connect timeout', async () => {
@@ -62,13 +64,18 @@ describe('Redis resilience timeouts', () => {
   });
 
   it('bounds commands on a connected but unresponsive client', async () => {
-    createClient.mockReturnValue(fakeClient({ get: jest.fn(NEVER) }));
+    const stalledClient = fakeClient({ get: jest.fn(NEVER) });
+    const healthyClient = fakeClient();
+    createClient.mockReturnValueOnce(stalledClient).mockReturnValueOnce(healthyClient);
 
     const start = Date.now();
     const value = await redis.get('k');
 
     expect(value).toBeNull();
     expect(Date.now() - start).toBeLessThan(2000);
+    expect(stalledClient.disconnect).toHaveBeenCalledTimes(1);
+    await expect(redis.get('k')).resolves.toBe('cached-value');
+    expect(createClient).toHaveBeenCalledTimes(2);
   });
 
   it('reports not connected when ping hangs', async () => {
