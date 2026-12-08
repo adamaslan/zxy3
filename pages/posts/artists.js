@@ -323,6 +323,14 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
                 >
                   Retry
                 </button>
+                {page > 0 && (
+                  <button
+                    onClick={() => setPage(p => Math.max(0, p - 1))}
+                    style={{ marginLeft: 8, padding: '8px 18px', borderRadius: 6, border: '1px solid #ddd', background: '#fff', cursor: 'pointer', color: '#333' }}
+                  >
+                    ← Prev
+                  </button>
+                )}
               </div>
             ) : artists.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '3rem', color: '#aaa' }}>No artists found.</div>

@@ -51,6 +51,9 @@ describe('Redis resilience timeouts', () => {
     expect(value).toBeNull();
     expect(Date.now() - start).toBeLessThan(2000);
     expect(client.disconnect).toHaveBeenCalledTimes(1);
+    expect(createClient).toHaveBeenCalledWith(expect.objectContaining({
+      socket: expect.objectContaining({ connectTimeout: 150 })
+    }));
   });
 
   it('retries a fresh connection after a connect timeout', async () => {
