@@ -46,9 +46,9 @@ const OVERRIDES = {
   // "work by @julio.cesar.williams stay tuned" (2023-09-21): he is not in
   // Atonement II's roster and the caption names no show; removed.
   "2023-09-21_17994401798212774.jpg": null,
-  // "Work by @gunlagoon" roof-event teaser (2024-08-08): gunlagoon is not
-  // in SPREE's announced artist list; removed.
-  "2024-08-08_17992766426672791.jpg": null,
+  // "Work by @gunlagoon" (2024-08-08): Adam's Dec 7 CSV assigns this post
+  // to Euphoric Vestiges with artist Gunner Dongieux (gunlagoon).
+  "2024-08-08_17992766426672791.jpg": "euphoric-vestiges",
   // Ambient meditation event during Invoking Pizza's run
   "2023-02-12_17953018922300202.jpg": "invoking-pizza",
   // "Our current exhibition with Emily Rose Wright" (multi-candidate)
@@ -57,20 +57,22 @@ const OVERRIDES = {
   // named in the caption and vernaestes is not in any roster; removed.
   "2022-10-19_18059711848341546.jpg": null,
   // "The enchanting work of @ffawo from our last show. Our next show
-  // 'Sea Friends'..." (2022-10-22): the pictured work is from the previous
-  // show, not Sea Friends; removed.
-  "2022-10-22_17943148169201179.jpg": null,
-  // "@outershapes playing at our last event!" (2024-10-28): pictured
-  // content is from the previous event, not Mayoween; removed.
-  "2024-10-28_18045226928491616.jpg": null,
-  // Day-before-opening teasers for The Advent of Relief (Sept 3-6, 2024):
-  // "work by @X stay tuned for our next group exhibition TOMORROW". No
-  // roster for this show survives (the announcement's art list is
-  // truncated in the export), and three of the four artists were in SPREE
-  // three weeks earlier, so show membership is unconfirmed; removed.
-  "2024-09-06_18052079944798678.jpg": null,
-  "2024-09-05_18456777031041246.jpg": null,
-  "2024-09-04_18054776977764149.jpg": null,
+  // 'Sea Friends'..." (2022-10-22): Adam's Dec 7 CSV assigns this post to
+  // Sea Friends (the caption notes the pictured work is from the previous
+  // show - flagged for Adam in the PR).
+  "2022-10-22_17943148169201179.jpg": "sea-friends",
+  // "@outershapes playing at our last event!" (2024-10-28): Adam's Dec 7
+  // files list this as the Mayoween post, with outershapes credited as a
+  // performer at the show's last event.
+  "2024-10-28_18045226928491616.jpg": "mayoween",
+  // Day-before-opening teasers for The Advent of Relief (Sept 4-6, 2024):
+  // Adam's Dec 7 files list the Sept 4, 5 and 6 posts under this show
+  // (CSV exhibition column; musicians/poets file post links).
+  "2024-09-06_18052079944798678.jpg": "the-advent-of-relief",
+  "2024-09-05_18456777031041246.jpg": "the-advent-of-relief",
+  "2024-09-04_18054776977764149.jpg": "the-advent-of-relief",
+  // The Sept 3 preview (@pa_secas) is not in Adam's file for this show;
+  // still removed.
   "2024-09-03_17896148256059362.jpg": null,
   // Embroidery by @isadorvillier posted 2022-11-12, during Sea Friends'
   // run; Isa Dorvillier is on the Sea Friends flyer. The caption only
@@ -86,6 +88,68 @@ const OVERRIDES = {
   // Roof flyer + save-the-date for Process/Progress opening Sept 19, 2020
   "2020-09-18_17844421799378673.jpg": "process-progress",
   "2020-09-09_18101708851172871.jpg": "process-progress",
+
+  // ---- Assignments from Adam's Dec 7, 2026 files ----
+  // (zxygallery-artists-exhibitions.csv exhibition column and
+  // zxygallery-musicians-poets.md "By event" post links)
+  // Nov 7, 2026 exhibition (untitled): announcement posts Nov 2-4
+  "2026-11-02_18114902621031179.jpg": "november-7-2026-exhibition",
+  "2026-11-03_18105497273640090.jpg": "november-7-2026-exhibition",
+  "2026-11-04_17909428557594323.jpg": "november-7-2026-exhibition",
+  // "rooof" (CSV) = "roooof" roof show, Sept 13, 2026: announcement Sept 12
+  "2026-09-12_18107928236232110.jpg": "roooof",
+  // Open call announcements (Mar 27 + Apr 22, 2026): no artwork, no show
+  "2026-03-27_18059412170418218.jpg": null,
+  "2026-04-22_18061721123423427.jpg": null,
+  // Spatial Directionality: the musicians/poets file lists the Sept 25
+  // post (after-party work by Reuben Gordon) under this show
+  "2025-09-25_17842361733589533.jpg": "spatial-directionality",
+  // Roof event, Aug 21, 2025: announcement post Aug 20
+  "2025-08-20_18086110051839517.jpg": "roof-event-2025-08-21",
+  // knotted at ZXY, Jan 2025: post Jan 23
+  "2025-01-23_17933736851979057.jpg": "knotted-january-2025",
+  // Night of music, Jan 4, 2025: flyer posts Dec 24 + 31, 2024
+  "2024-12-24_17942944901926888.jpg": "night-of-music-2025-01-04",
+  "2024-12-31_18107866984460563.jpg": "night-of-music-2025-01-04",
+  // Beyond Form (July 1, 2024 rooftop): CSV assigns the Jul 15 post
+  "2024-07-15_18046231387865837.jpg": "beyond-form",
+  // Performance night, July 1, 2024: posts Jun 28 + Jul 1 (@eliot_lambert)
+  "2024-06-28_18030669338478646.jpg": "performance-night-2024-07-01",
+  "2024-07-01_18023522507194393.jpg": "performance-night-2024-07-01",
+  // Trad Medium: CSV assigns the Mar 21 post (@gunlagoon work)
+  "2024-03-21_18063581746508366.jpg": "trad-medium",
+  // Monday event, Mar 4, 2024: teaser/flyer posts Feb 28 - Mar 3
+  "2024-02-28_18023369827864920.jpg": "monday-event-2024-03-04",
+  "2024-02-29_17917136543794234.jpg": "monday-event-2024-03-04",
+  "2024-03-01_17956673075733018.jpg": "monday-event-2024-03-04",
+  "2024-03-02_18071304445476032.jpg": "monday-event-2024-03-04",
+  "2024-03-03_18257181106168722.jpg": "monday-event-2024-03-04",
+  // Meditation event, Sept 26, 2023: posts Sept 23 + 26
+  "2023-09-23_18014402593729749.jpg": "meditation-2023-09-26",
+  "2023-09-26_18313717270129256.jpg": "meditation-2023-09-26",
+  // "An Object Is an Object" (Aug 15, 2023): teaser posts Aug 3-14
+  "2023-08-03_18100613455333284.jpg": "an-object-is-an-object",
+  "2023-08-08_18045500386484527.jpg": "an-object-is-an-object",
+  "2023-08-13_18004752088938270.jpg": "an-object-is-an-object",
+  "2023-08-14_17889917735887259.jpg": "an-object-is-an-object",
+  // "Pizza Meditation" (CSV) = Invoking Pizza: save-the-date Jun 9, 2023
+  "2023-06-09_18143853463290433.jpg": "invoking-pizza",
+  // Instagram story highlight ("Who thinks NFTs are good for art?"):
+  // no artwork, no show
+  "2022-01-14_17984761621415532.jpg": null,
+  // Invoking the Amphibian (Sept 24, 2021): CSV assigns these three posts
+  "2022-02-15_17931239900058700.jpg": "invoking-the-amphibian",
+  "2021-11-03_17905114334148186.jpg": "invoking-the-amphibian",
+  "2021-09-24_17896840889479087.jpg": "invoking-the-amphibian",
+  // Dionysian Jungle Apollonian Fort (Feb 21, 2020): posts Feb 20 + 27
+  "2020-02-20_17845449205977334.jpg": "dionysian-jungle-apollonian-fort",
+  "2020-02-27_17857931551774391.jpg": "dionysian-jungle-apollonian-fort",
+  // Words on Photo (Feb 29, 2020): post Feb 27
+  "2020-02-27_17850506779894594.jpg": "words-on-photo",
+  // Correlations: Darkness: "Another shot of our first show" (Jan 24, 2020)
+  "2020-01-24_18123291682065048.jpg": "correlations-darkness",
+  // "NEW LOGO!" post (Oct 10, 2019): graphic design, not a show
+  "2019-10-10_18100536913070248.jpg": null,
 };
 
 function inWindow(date, from, to) {
