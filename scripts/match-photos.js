@@ -16,9 +16,11 @@
 
 const fs = require("fs");
 const path = require("path");
+const { extractCredit, extractArtworkBy } = require("../lib/photoMetadata");
+const { loadExhibitions } = require("../lib/loadExhibitions");
 
 const manifest = require("../public/instagram/manifest.json");
-const exhibitions = require("../data/exhibitions.js").default;
+const exhibitions = loadExhibitions();
 
 // Manual assignments for photos whose captions don't name the show,
 // reviewed one by one against caption text and dates. Key: file name.
@@ -101,27 +103,6 @@ function matches(photo, ex) {
   const kw = (m.keywords || []).some((k) => caption.includes(k));
   const hd = (m.handles || []).some((h) => caption.includes("@" + h.toLowerCase()));
   return kw || hd;
-}
-
-// Extract a photo/video credit from a caption: "📷: @x", "📸: @y",
-// "Photo by @z", "Video by: Name", "flyer by @w"
-function extractCredit(caption) {
-  if (!caption) return null;
-  let m = caption.match(/[📷📸]\s*:?\s*@([A-Za-z0-9._]+)/);
-  if (m) return "@" + m[1];
-  m = caption.match(/(?:photo|video|flyer)\s+by:?\s*@([A-Za-z0-9._]+)/i);
-  if (m) return "@" + m[1];
-  m = caption.match(/video\s+by:?\s*([A-Z][a-z]+ [A-Z][a-z]+)/);
-  if (m) return m[1];
-  return null;
-}
-
-// Extract "work by @x" artwork attribution from a caption
-function extractArtworkBy(caption) {
-  if (!caption) return null;
-  const m = caption.match(/work(?:s)?\s+(?:from|by)\s+(?:group exhibition\s+)?[“"]?[^\n]*?\bby:?\s*@([A-Za-z0-9._]+)/i)
-    || caption.match(/work by @([A-Za-z0-9._]+)/i);
-  return m ? "@" + m[1] : null;
 }
 
 const assigned = [];

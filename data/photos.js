@@ -72,7 +72,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "see work by @lizzyfinn  tomorrow at @zxygallery from 7-10 pm with performances by @oslowxo @slotmachina @nycpony @cades @ericgabriel @confuse.them \n\nreadings by:\n@izzydockery @reesesgotthis @willavawa",
   "credit": null,
-  "artworkBy": "@oslowxo",
+  "artworkBy": "@lizzyfinn",
   "exhibition": "joy-of-the-vestige"
  },
  {
@@ -84,7 +84,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "see work by @inevitable_heat_death this saturday at @zxygallery from 7-10 pm with performances by @oslowxo @slotmachina @nycpony @cades @ericgabriel",
   "credit": null,
-  "artworkBy": "@oslowxo",
+  "artworkBy": "@inevitable_heat_death",
   "exhibition": "joy-of-the-vestige"
  },
  {
@@ -180,7 +180,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "“Spatial Directionality”, group exhibition, is tomorrow Saturday from 6-8 pm\nafter party to follow with live music.\n\nFeaturing work by:\n@larakaradogan \n@jaredfriedman.co.uk \n@1perfectshadow \n@daphkno ",
   "credit": null,
-  "artworkBy": null,
+  "artworkBy": "@larakaradogan",
   "exhibition": "spatial-directionality"
  },
  {
@@ -288,7 +288,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "MAYOWEEN is open BY APPOINTMENT!\nWe still have LOTS of Mayo - Bring a jar we’ll fill you up! work by: @jkbutseriously @gunlagoon @karlakarlakarlazurita @julio.cesar.williams Mayo by: @kewpieusa flyer ",
   "credit": null,
-  "artworkBy": null,
+  "artworkBy": "@jkbutseriously",
   "exhibition": "mayoween"
  },
  {
@@ -960,7 +960,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "The sequence continues! DM us to see the works by:\n@marisha.lozada \n@carlamaldonado \n@mfin.leesy \n@noahtavlin \n@willavawang \n\nFlyer by @juju_jaxx \n\nCurator: @cosmicveggie",
   "credit": "@juju_jaxx",
-  "artworkBy": null,
+  "artworkBy": "@marisha.lozada",
   "exhibition": "imagined-sequences"
  },
  {
@@ -1020,7 +1020,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "Very excited to being showing works by @renaneuman  this Saturday as part of “Process/ Progress”. \nHere is some more from the artist about their process and their works:\n\n“My animations explore power ",
   "credit": null,
-  "artworkBy": null,
+  "artworkBy": "@renaneuman",
   "exhibition": "process-progress"
  },
  {
@@ -1284,7 +1284,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "work by @karlakarlakarlazurita on display currently at ZXY Gallery - curated by @curatorial.insta - stay tuned for info on our next exhibition",
   "credit": null,
-  "artworkBy": "@curatorial.insta",
+  "artworkBy": "@karlakarlakarlazurita",
   "exhibition": null
  },
  {

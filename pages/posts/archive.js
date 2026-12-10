@@ -2,6 +2,7 @@ import Link from "next/link";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useMemo } from "react";
+import { setQueryParam } from "../../lib/archiveQuery";
 import Layout from "../../components/layout";
 import HighlightText from "../../components/HighlightText";
 import {
@@ -27,12 +28,7 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
   const view = router.query.view === "timeline" ? "timeline" : "grid";
 
   function setParam(name, value) {
-    const query = { ...router.query };
-    if (value === "all" || value === "" || (name === "view" && value === "grid")) {
-      delete query[name];
-    } else {
-      query[name] = value;
-    }
+    const query = setQueryParam(router.query, name, value);
     router.replace({ pathname: router.pathname, query }, undefined, {
       shallow: true,
       scroll: false,
