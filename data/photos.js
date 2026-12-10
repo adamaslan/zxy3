@@ -4,6 +4,54 @@
 
 const photos = [
  {
+  "file": "2026-11-04_17909428557594323.jpg",
+  "src": "/instagram/2026-11-04_17909428557594323.jpg",
+  "url": "https://www.instagram.com/p/DfVECv5B-sP/",
+  "date": "2026-11-04",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "work by @xx_us3rn4m3_xx OUR NEXT exhibition is Saturday Nov 7th 6-9ish featuring music by Hannah Montijo, Blue Horse, Hero Magnus; and part 1  of a 42 song album being released by Nycpony and MORE! @s",
+  "credit": null,
+  "artworkBy": "@xx_us3rn4m3_xx",
+  "exhibition": "november-7-2026-exhibition"
+ },
+ {
+  "file": "2026-11-03_18105497273640090.jpg",
+  "src": "/instagram/2026-11-03_18105497273640090.jpg",
+  "url": "https://www.instagram.com/p/DfTPoX3u0MX/",
+  "date": "2026-11-03",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "work by @eden.niefer OUR NEXT exhibition is Saturday Nov 7th 6-9ish featuring music by Hannah Montijo, Blue Horse, and part 1  of a 42 song album being released by Nycpony and MORE! @snurt.mgoo will b",
+  "credit": null,
+  "artworkBy": "@eden.niefer",
+  "exhibition": "november-7-2026-exhibition"
+ },
+ {
+  "file": "2026-11-02_18114902621031179.jpg",
+  "src": "/instagram/2026-11-02_18114902621031179.jpg",
+  "url": "https://www.instagram.com/p/DfQVLL3OIeb/",
+  "date": "2026-11-02",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "work by @sexwiththepastorsdaughter OUR NEXT exhibition is Saturday Nov 7th 6-9ish featuring music by Hannah Montijo, Blue Horse, and part 1  of a 42 song album being released by Nycpony and MORE!",
+  "credit": null,
+  "artworkBy": "@sexwiththepastorsdaughter",
+  "exhibition": "november-7-2026-exhibition"
+ },
+ {
+  "file": "2026-09-12_18107928236232110.jpg",
+  "src": "/instagram/2026-09-12_18107928236232110.jpg",
+  "url": "https://www.instagram.com/p/DdNJI0subox/",
+  "date": "2026-09-12",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "roooof!!!_\ntomorrow (sunday) 9-13-26\nmusic by:\n@nora.conlon \n@nycpony \n@selcukatli \n@z8agrl \n@stealthy00 \n\nart by:\n@inevitable_heat_death \n@stillweii \n@evesoleil_ \n@snurt.mgoo \n@annelene.schulze \n\ncur",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "roooof"
+ },
+ {
   "file": "2026-06-30_18086780825324730.jpg",
   "src": "/instagram/2026-06-30_18086780825324730.jpg",
   "url": "https://www.instagram.com/p/DaOKLePlREE/",
@@ -184,6 +232,30 @@ const photos = [
   "exhibition": "spatial-directionality"
  },
  {
+  "file": "2025-09-25_17842361733589533.jpg",
+  "src": "/instagram/2025-09-25_17842361733589533.jpg",
+  "url": "https://www.instagram.com/p/DPCnGBGjMef/",
+  "date": "2025-09-25",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "work by Reuben Gordon @reubensfunkykitchen from our last exhibit - stay tuned for me details on our upcoming exhibition this Saturday from 6-8 with an after party to follow with live music\n\n“The Petty",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "spatial-directionality"
+ },
+ {
+  "file": "2025-08-20_18086110051839517.jpg",
+  "src": "/instagram/2025-08-20_18086110051839517.jpg",
+  "url": "https://www.instagram.com/p/DNlj_74xf1h/",
+  "date": "2025-08-20",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Extremely excited to announce our next roof event:\n\nCurated by: @curatorial.insta \n\nFeaturing…\nArt By:\nReuben Gordon @reubensfunkykitchen \nMax Eisneberg @badatphotoshop \n\nMusic by:\nnycpony @nycpony \nT",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "roof-event-2025-08-21"
+ },
+ {
   "file": "2025-08-03_18092298595636133.jpg",
   "src": "/instagram/2025-08-03_18092298595636133.jpg",
   "url": "https://www.instagram.com/p/DM5wcGWxzTr/",
@@ -256,6 +328,42 @@ const photos = [
   "exhibition": "paula-de-martino-rosalie-smith"
  },
  {
+  "file": "2025-01-23_17933736851979057.jpg",
+  "src": "/instagram/2025-01-23_17933736851979057.jpg",
+  "url": "https://www.instagram.com/p/DFLjP2DRtjQ/",
+  "date": "2025-01-23",
+  "mediaType": "carousel",
+  "author": "zxygallery",
+  "caption": "a tremendous honor to have @knotted_____ come play at @zxygallery they are NYC based and can be described as “found sounds and guitar music of the sentimental variety for the dramatic and romantic”",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "knotted-january-2025"
+ },
+ {
+  "file": "2024-12-31_18107866984460563.jpg",
+  "src": "/instagram/2024-12-31_18107866984460563.jpg",
+  "url": "https://www.instagram.com/p/DEQEhQ1x0Ve/",
+  "date": "2024-12-31",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Keanu and Shrek never looked so good together. Come see them at our night of music at ZXY Gallery THIS Saturday 1-4-24 with:\n\nknotted\n@knotted_____\n\nHope2\n@___m1ami\n\nTobias\n@5tobias5\n\nnycpony\n@nycpony",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "night-of-music-2025-01-04"
+ },
+ {
+  "file": "2024-12-24_17942944901926888.jpg",
+  "src": "/instagram/2024-12-24_17942944901926888.jpg",
+  "url": "https://www.instagram.com/p/DD-CNhNxhCV/",
+  "date": "2024-12-24",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Excited to announce a night of music at ZXY Gallery Saturday 1-4-24 with:\n\nknotted\n@knotted_____\n\nHope2\n@___m1ami\n\nTobias\n@5tobias5\n\nnycpony\n@nycpony\n\nFlier by @flagthis\n\ndoors at 7 show at 8",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "night-of-music-2025-01-04"
+ },
+ {
   "file": "2024-12-11_17905551059983615.jpg",
   "src": "/instagram/2024-12-11_17905551059983615.jpg",
   "url": "https://www.instagram.com/p/DDchWhXROHE/",
@@ -292,6 +400,18 @@ const photos = [
   "exhibition": "mayoween"
  },
  {
+  "file": "2024-10-28_18045226928491616.jpg",
+  "src": "/instagram/2024-10-28_18045226928491616.jpg",
+  "url": "https://www.instagram.com/p/DBrksmSRIgD/",
+  "date": "2024-10-28",
+  "mediaType": "carousel",
+  "author": "zxygallery",
+  "caption": "@outershapes playing at our last event! stay tuned for details on our next exhibition and culinary journey “mayoween” oct 30th from 7-10 pm",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "mayoween"
+ },
+ {
   "file": "2024-09-06_18047890492905477.jpg",
   "src": "/instagram/2024-09-06_18047890492905477.jpg",
   "url": "https://www.instagram.com/p/C_l0CZtR-Uu/",
@@ -301,6 +421,42 @@ const photos = [
   "caption": "We are excited to announce our next group exhibition “the advent of relief” from 5-8 pm TOMORROW this Saturday September 7th featuring music by:\n@outershapes @slotmachina\n@nycpony @oragamii\n\nArt by:\n@",
   "credit": null,
   "artworkBy": null,
+  "exhibition": "the-advent-of-relief"
+ },
+ {
+  "file": "2024-09-06_18052079944798678.jpg",
+  "src": "/instagram/2024-09-06_18052079944798678.jpg",
+  "url": "https://www.instagram.com/p/C_lPMSNRhN5/",
+  "date": "2024-09-06",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "work by @ffawo stay tuned for more info on our next group exhibition from 5-8 pm TOMORROW this Saturday September 7th featuring lots of great art and live music 🔥🔥🔥\nshow curated by @curatorial.insta",
+  "credit": null,
+  "artworkBy": "@ffawo",
+  "exhibition": "the-advent-of-relief"
+ },
+ {
+  "file": "2024-09-05_18456777031041246.jpg",
+  "src": "/instagram/2024-09-05_18456777031041246.jpg",
+  "url": "https://www.instagram.com/p/C_jQMCYRId1/",
+  "date": "2024-09-05",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "work by @ef_eichorn stay tuned for more info on our next group exhibition from 5-8 pm this Saturday September 7th featuring lots of great art and live music 🔥🔥🔥\nshow curated by @curatorial.insta",
+  "credit": null,
+  "artworkBy": "@ef_eichorn",
+  "exhibition": "the-advent-of-relief"
+ },
+ {
+  "file": "2024-09-04_18054776977764149.jpg",
+  "src": "/instagram/2024-09-04_18054776977764149.jpg",
+  "url": "https://www.instagram.com/p/C_ghz2oR1-x/",
+  "date": "2024-09-04",
+  "mediaType": "carousel",
+  "author": "zxygallery",
+  "caption": "work by @nudityandteeth  stay tuned for more info on our show from 5-8 pm this Saturday September 7th featuring art and live music 🔥🔥🔥",
+  "credit": null,
+  "artworkBy": "@nudityandteeth",
   "exhibition": "the-advent-of-relief"
  },
  {
@@ -328,6 +484,18 @@ const photos = [
   "exhibition": "spree"
  },
  {
+  "file": "2024-08-08_17992766426672791.jpg",
+  "src": "/instagram/2024-08-08_17992766426672791.jpg",
+  "url": "https://www.instagram.com/p/C-bBkD2RuFc/",
+  "date": "2024-08-08",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Work by @gunlagoon - stay tuned for more info on our next roof event this wednesday from 7-10 pm\n\nMaracaca\nAcrylic on canvas\n36x46 in\n\nIn Maracaca, Dongieux reinterprets a scene from Metallica’s 2024 ",
+  "credit": null,
+  "artworkBy": "@gunlagoon",
+  "exhibition": "euphoric-vestiges"
+ },
+ {
   "file": "2024-07-25_18035936321022150.jpg",
   "src": "/instagram/2024-07-25_18035936321022150.jpg",
   "url": "https://www.instagram.com/p/C92i-5us016/",
@@ -352,6 +520,30 @@ const photos = [
   "exhibition": "euphoric-vestiges"
  },
  {
+  "file": "2024-07-15_18046231387865837.jpg",
+  "src": "/instagram/2024-07-15_18046231387865837.jpg",
+  "url": "https://www.instagram.com/p/C9cznmwPJk6/",
+  "date": "2024-07-15",
+  "mediaType": "carousel",
+  "author": "zxygallery",
+  "caption": "scenes from our last rooftop exhibition…stay tuned for more details on our upcoming exhibition July 25th!",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "beyond-form"
+ },
+ {
+  "file": "2024-07-01_18023522507194393.jpg",
+  "src": "/instagram/2024-07-01_18023522507194393.jpg",
+  "url": "https://www.instagram.com/p/C85CZ67xWgs/",
+  "date": "2024-07-01",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "work by @pppaaattt.xyz \nshowing tonight from 7-10 pm\n\n“This series of digital artworks is created using a generative algorithm that layers equilateral triangles, the most basic sided shape, to form co",
+  "credit": null,
+  "artworkBy": "@pppaaattt.xyz",
+  "exhibition": "performance-night-2024-07-01"
+ },
+ {
   "file": "2024-07-01_18439316191051143.jpg",
   "src": "/instagram/2024-07-01_18439316191051143.jpg",
   "url": "https://www.instagram.com/p/C843INXxQnU/",
@@ -364,6 +556,18 @@ const photos = [
   "exhibition": "re-imagined-narrative"
  },
  {
+  "file": "2024-06-28_18030669338478646.jpg",
+  "src": "/instagram/2024-06-28_18030669338478646.jpg",
+  "url": "https://www.instagram.com/p/C8xhtgJRagF/",
+  "date": "2024-06-28",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "‘The cacophony of late stage liar birds’ by @eliot_lambert - this work will be shown on our roof as part a night performance and exhibitions this monday from 7-9 pm.",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "performance-night-2024-07-01"
+ },
+ {
   "file": "2024-06-27_17961981485648141.jpg",
   "src": "/instagram/2024-06-27_17961981485648141.jpg",
   "url": "https://www.instagram.com/p/C8ultddRYhd/",
@@ -374,6 +578,78 @@ const photos = [
   "credit": null,
   "artworkBy": null,
   "exhibition": "re-imagined-narrative"
+ },
+ {
+  "file": "2024-03-21_18063581746508366.jpg",
+  "src": "/instagram/2024-03-21_18063581746508366.jpg",
+  "url": "https://www.instagram.com/p/C4yo20DxmB0/",
+  "date": "2024-03-21",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "work by Gunner Dongieux @gunlagoon \n\nStay tuned for info on more events associated with our latest exhibition “Trad Medium”\n\nPart 1 of our recent artist talk is up online! Link in bio :)\n\nThe Hills Ar",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "trad-medium"
+ },
+ {
+  "file": "2024-03-03_18257181106168722.jpg",
+  "src": "/instagram/2024-03-03_18257181106168722.jpg",
+  "url": "https://www.instagram.com/p/C4ENz7Fx00x/",
+  "date": "2024-03-03",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Work by @noeldelesseps\n\nWe are excited to present an artist talk and music by : @torriweidinger  @lucy.rd and @nycpony \nthis Monday from 630 - 9 pm",
+  "credit": null,
+  "artworkBy": "@noeldelesseps",
+  "exhibition": "monday-event-2024-03-04"
+ },
+ {
+  "file": "2024-03-02_18071304445476032.jpg",
+  "src": "/instagram/2024-03-02_18071304445476032.jpg",
+  "url": "https://www.instagram.com/p/C4CBnnPsPCw/",
+  "date": "2024-03-02",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "work by @saniebokhari \n\nWe are excited to present an artist talk and music by : @torriweidinger  @lucy.rd and @nycpony \nthis Monday from 630 - 9 pm\nstay tuned for more details!",
+  "credit": null,
+  "artworkBy": "@saniebokhari",
+  "exhibition": "monday-event-2024-03-04"
+ },
+ {
+  "file": "2024-03-01_17956673075733018.jpg",
+  "src": "/instagram/2024-03-01_17956673075733018.jpg",
+  "url": "https://www.instagram.com/p/C3_IvM_xgw8/",
+  "date": "2024-03-01",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "happening this MONDAY from 630-9pm! \n\nmusic by : @torriweidinger  @lucy.rd and @nycpony \n\nstay tuned for more details!",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "monday-event-2024-03-04"
+ },
+ {
+  "file": "2024-02-29_17917136543794234.jpg",
+  "src": "/instagram/2024-02-29_17917136543794234.jpg",
+  "url": "https://www.instagram.com/p/C38jSG5R7Re/",
+  "date": "2024-02-29",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Work by @lucius_anhello \n\nStay tuned for details on our next event featuring live music, poetry, and an artist talk!",
+  "credit": null,
+  "artworkBy": "@lucius_anhello",
+  "exhibition": "monday-event-2024-03-04"
+ },
+ {
+  "file": "2024-02-28_18023369827864920.jpg",
+  "src": "/instagram/2024-02-28_18023369827864920.jpg",
+  "url": "https://www.instagram.com/p/C35x6jYx1CM/",
+  "date": "2024-02-28",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Work by Georgia Hourdas @georgia_hourdas \n\nStay tuned for more info on our Monday Evening event featuring live music, poetry, and an artist talk!\n\nGeorgia Hourdas was born in Tarpon Springs, FL. She b",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "monday-event-2024-03-04"
  },
  {
   "file": "2024-01-31_17984582054460230.jpg",
@@ -484,6 +760,78 @@ const photos = [
   "exhibition": "atonement-ii"
  },
  {
+  "file": "2023-09-26_18313717270129256.jpg",
+  "src": "/instagram/2023-09-26_18313717270129256.jpg",
+  "url": "https://www.instagram.com/p/Cxqwip5xMD6/",
+  "date": "2023-09-26",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "@nudityandteeth from our last exhibition …which gets us thinking…about the next meditation event happening TODAY from 6-8 pm come chill! live ambient music from @lambface - Stay tuned for more details",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "meditation-2023-09-26"
+ },
+ {
+  "file": "2023-09-23_18014402593729749.jpg",
+  "src": "/instagram/2023-09-23_18014402593729749.jpg",
+  "url": "https://www.instagram.com/p/CxjdKHVMz__/",
+  "date": "2023-09-23",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "@lino.bern from our last exhibition …which gets us thinking… about the next meditation event happening this week!!! \n📸 : @noukyork",
+  "credit": "@noukyork",
+  "artworkBy": null,
+  "exhibition": "meditation-2023-09-26"
+ },
+ {
+  "file": "2023-08-14_17889917735887259.jpg",
+  "src": "/instagram/2023-08-14_17889917735887259.jpg",
+  "url": "https://www.instagram.com/p/Cv7hZo7OR6F/",
+  "date": "2023-08-14",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "what makes an object an object? isn’t it’s essence a thing of beauty in itself? to exist neutrally is a beautiful and refreshing thing in an overly pretentious world of commoditization. thus there is ",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "an-object-is-an-object"
+ },
+ {
+  "file": "2023-08-13_18004752088938270.jpg",
+  "src": "/instagram/2023-08-13_18004752088938270.jpg",
+  "url": "https://www.instagram.com/p/Cv5Qmi8LmMD/",
+  "date": "2023-08-13",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "work by @tantapelsin  stay tuned for more details on our next exhibition this Tuesday from 6-9",
+  "credit": null,
+  "artworkBy": "@tantapelsin",
+  "exhibition": "an-object-is-an-object"
+ },
+ {
+  "file": "2023-08-08_18045500386484527.jpg",
+  "src": "/instagram/2023-08-08_18045500386484527.jpg",
+  "url": "https://www.instagram.com/p/CvsqcQ8RN5n/",
+  "date": "2023-08-08",
+  "mediaType": "carousel",
+  "author": "zxygallery",
+  "caption": "a 3 part photo narrative on the delicious art by @em.b.shao STAY tuned for more info on our next exhibition a week from Today, Tuesday August 15th from 6-830!!",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "an-object-is-an-object"
+ },
+ {
+  "file": "2023-08-03_18100613455333284.jpg",
+  "src": "/instagram/2023-08-03_18100613455333284.jpg",
+  "url": "https://www.instagram.com/p/Cvf8h3ALiRT/",
+  "date": "2023-08-03",
+  "mediaType": "carousel",
+  "author": "zxygallery",
+  "caption": "work by @nazliefee Stay tuned for more details on our next exhibition August 15th",
+  "credit": null,
+  "artworkBy": "@nazliefee",
+  "exhibition": "an-object-is-an-object"
+ },
+ {
   "file": "2023-07-02_17952045953632649.jpg",
   "src": "/instagram/2023-07-02_17952045953632649.jpg",
   "url": "https://www.instagram.com/p/CuNoryvvTpf/",
@@ -527,6 +875,18 @@ const photos = [
   "mediaType": "carousel",
   "author": "zxygallery",
   "caption": "thanks to all those who were involved in our exhibition “Invoking Pizza” 🫶🍕🙏 it’s been a magical journey topped with beauty of various flavors 😍 STAY tuned for deets on our next exhibition “Adjacencie",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "invoking-pizza"
+ },
+ {
+  "file": "2023-06-09_18143853463290433.jpg",
+  "src": "/instagram/2023-06-09_18143853463290433.jpg",
+  "url": "https://www.instagram.com/p/CtR86DARveC/",
+  "date": "2023-06-09",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Save the date! More delicious vibey details to come!",
   "credit": null,
   "artworkBy": null,
   "exhibition": "invoking-pizza"
@@ -724,6 +1084,18 @@ const photos = [
   "exhibition": "sea-friends"
  },
  {
+  "file": "2022-10-22_17943148169201179.jpg",
+  "src": "/instagram/2022-10-22_17943148169201179.jpg",
+  "url": "https://www.instagram.com/p/CkBH-YarQMH/",
+  "date": "2022-10-22",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "The enchanting work of @ffawo from our last show. Our next show “Sea Friends” is this coming Tuesday from 6-9 pm.",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "sea-friends"
+ },
+ {
   "file": "2022-10-14_17953447583174068.jpg",
   "src": "/instagram/2022-10-14_17953447583174068.jpg",
   "url": "https://www.instagram.com/p/Cjs1zCzM3Hw/",
@@ -904,6 +1276,42 @@ const photos = [
   "exhibition": "mei-1-mei-2"
  },
  {
+  "file": "2022-02-15_17931239900058700.jpg",
+  "src": "/instagram/2022-02-15_17931239900058700.jpg",
+  "url": "https://www.instagram.com/p/CaA4vUrPkH6/",
+  "date": "2022-02-15",
+  "mediaType": "carousel",
+  "author": "zxygallery",
+  "caption": "Video still of Performance Artist Jack Shamblin by Eva Mueller shown at our last exhibition “Invoking the Amphibian”. Excited to announce our latest exhibition happening 2-26-22 from 630p to 9pm: *Mei",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "invoking-the-amphibian"
+ },
+ {
+  "file": "2021-11-03_17905114334148186.jpg",
+  "src": "/instagram/2021-11-03_17905114334148186.jpg",
+  "url": "https://www.instagram.com/p/CV00THLFoFL/",
+  "date": "2021-11-03",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "@needsmoreinternet presented “Dressing According to My Horoscope” Oil Pastel on EVA foam  2021 at our last exhibition “Invoking the Amphibian” curated by @cosmicveggie",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "invoking-the-amphibian"
+ },
+ {
+  "file": "2021-09-24_17896840889479087.jpg",
+  "src": "/instagram/2021-09-24_17896840889479087.jpg",
+  "url": "https://www.instagram.com/p/CUN0Mw9l5pJ/",
+  "date": "2021-09-24",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "This is tonight from 630 - 830 pm!\nflyer by @em.b.shao \nmore about the show:\n\nTo build upon the shaky foundations of the current epoch, we must be hybrids. Survival depends on both physical and mental",
+  "credit": "@em.b.shao",
+  "artworkBy": null,
+  "exhibition": "invoking-the-amphibian"
+ },
+ {
   "file": "2021-06-23_17920269970693829.jpg",
   "src": "/instagram/2021-06-23_17920269970693829.jpg",
   "url": "https://www.instagram.com/p/CQd6ZyTFEzY/",
@@ -1034,6 +1442,54 @@ const photos = [
   "credit": "@blurry.gradients",
   "artworkBy": null,
   "exhibition": "process-progress"
+ },
+ {
+  "file": "2020-02-27_17850506779894594.jpg",
+  "src": "/instagram/2020-02-27_17850506779894594.jpg",
+  "url": "https://www.instagram.com/p/B9E6P5UlbPs/",
+  "date": "2020-02-27",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Excited to have photos exhibited, projected, and discussed this Saturday @zxygallery!\n.\n.\n.\n.\n. .\n.\n:  #artfair #artnews #artmagazine #arte#galeriadearte #art #art🎨 #artefuse #artnerd #artforum #bkart",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "words-on-photo"
+ },
+ {
+  "file": "2020-02-27_17857931551774391.jpg",
+  "src": "/instagram/2020-02-27_17857931551774391.jpg",
+  "url": "https://www.instagram.com/p/B9E4nv7FoKS/",
+  "date": "2020-02-27",
+  "mediaType": "carousel",
+  "author": "zxygallery",
+  "caption": "Thanks so much @eveparkerfinley and @cal._.fish for performing at ZXY for the Dionysian Jungle Apollonian Fort Installation by @nycpony .\n.\n.\n.\n:  #artfair #artnews #artmagazine #arte#galeriadearte #a",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "dionysian-jungle-apollonian-fort"
+ },
+ {
+  "file": "2020-02-20_17845449205977334.jpg",
+  "src": "/instagram/2020-02-20_17845449205977334.jpg",
+  "url": "https://www.instagram.com/p/B80ExSKFPHo/",
+  "date": "2020-02-20",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Come hang tomorrow!",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "dionysian-jungle-apollonian-fort"
+ },
+ {
+  "file": "2020-01-24_18123291682065048.jpg",
+  "src": "/instagram/2020-01-24_18123291682065048.jpg",
+  "url": "https://www.instagram.com/p/B7t5p42FBSg/",
+  "date": "2020-01-24",
+  "mediaType": "image",
+  "author": "zxygallery",
+  "caption": "Another shot of our first show “Correlations: Darkness” \nFeaturing: \n@annalise_yuri \n@aphroditenavab \n@anastasiashi_art \n@junaverse \n@nicoleburko \n@nycpony \n@sabetty_h \nCurator: @cosmicveggie .\n.\n.\n.\n",
+  "credit": null,
+  "artworkBy": null,
+  "exhibition": "correlations-darkness"
  },
  {
   "file": "2020-01-09_18100008556110275.jpg",
@@ -1168,54 +1624,6 @@ const photos = [
   "exhibition": null
  },
  {
-  "file": "2026-11-04_17909428557594323.jpg",
-  "src": "/instagram/2026-11-04_17909428557594323.jpg",
-  "url": "https://www.instagram.com/p/DfVECv5B-sP/",
-  "date": "2026-11-04",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "work by @xx_us3rn4m3_xx OUR NEXT exhibition is Saturday Nov 7th 6-9ish featuring music by Hannah Montijo, Blue Horse, Hero Magnus; and part 1  of a 42 song album being released by Nycpony and MORE! @s",
-  "credit": null,
-  "artworkBy": "@xx_us3rn4m3_xx",
-  "exhibition": null
- },
- {
-  "file": "2026-11-03_18105497273640090.jpg",
-  "src": "/instagram/2026-11-03_18105497273640090.jpg",
-  "url": "https://www.instagram.com/p/DfTPoX3u0MX/",
-  "date": "2026-11-03",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "work by @eden.niefer OUR NEXT exhibition is Saturday Nov 7th 6-9ish featuring music by Hannah Montijo, Blue Horse, and part 1  of a 42 song album being released by Nycpony and MORE! @snurt.mgoo will b",
-  "credit": null,
-  "artworkBy": "@eden.niefer",
-  "exhibition": null
- },
- {
-  "file": "2026-11-02_18114902621031179.jpg",
-  "src": "/instagram/2026-11-02_18114902621031179.jpg",
-  "url": "https://www.instagram.com/p/DfQVLL3OIeb/",
-  "date": "2026-11-02",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "work by @sexwiththepastorsdaughter OUR NEXT exhibition is Saturday Nov 7th 6-9ish featuring music by Hannah Montijo, Blue Horse, and part 1  of a 42 song album being released by Nycpony and MORE!",
-  "credit": null,
-  "artworkBy": "@sexwiththepastorsdaughter",
-  "exhibition": null
- },
- {
-  "file": "2026-09-12_18107928236232110.jpg",
-  "src": "/instagram/2026-09-12_18107928236232110.jpg",
-  "url": "https://www.instagram.com/p/DdNJI0subox/",
-  "date": "2026-09-12",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "roooof!!!_\ntomorrow (sunday) 9-13-26\nmusic by:\n@nora.conlon \n@nycpony \n@selcukatli \n@z8agrl \n@stealthy00 \n\nart by:\n@inevitable_heat_death \n@stillweii \n@evesoleil_ \n@snurt.mgoo \n@annelene.schulze \n\ncur",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
   "file": "2026-04-22_18061721123423427.jpg",
   "src": "/instagram/2026-04-22_18061721123423427.jpg",
   "url": "https://www.instagram.com/p/DXcXub7jpt0/",
@@ -1240,42 +1648,6 @@ const photos = [
   "exhibition": null
  },
  {
-  "file": "2025-09-25_17842361733589533.jpg",
-  "src": "/instagram/2025-09-25_17842361733589533.jpg",
-  "url": "https://www.instagram.com/p/DPCnGBGjMef/",
-  "date": "2025-09-25",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "work by Reuben Gordon @reubensfunkykitchen from our last exhibit - stay tuned for me details on our upcoming exhibition this Saturday from 6-8 with an after party to follow with live music\n\n“The Petty",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2025-08-20_18086110051839517.jpg",
-  "src": "/instagram/2025-08-20_18086110051839517.jpg",
-  "url": "https://www.instagram.com/p/DNlj_74xf1h/",
-  "date": "2025-08-20",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Extremely excited to announce our next roof event:\n\nCurated by: @curatorial.insta \n\nFeaturing…\nArt By:\nReuben Gordon @reubensfunkykitchen \nMax Eisneberg @badatphotoshop \n\nMusic by:\nnycpony @nycpony \nT",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2025-01-23_17933736851979057.jpg",
-  "src": "/instagram/2025-01-23_17933736851979057.jpg",
-  "url": "https://www.instagram.com/p/DFLjP2DRtjQ/",
-  "date": "2025-01-23",
-  "mediaType": "carousel",
-  "author": "zxygallery",
-  "caption": "a tremendous honor to have @knotted_____ come play at @zxygallery they are NYC based and can be described as “found sounds and guitar music of the sentimental variety for the dramatic and romantic”",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
   "file": "2025-01-16_18049389745900443.jpg",
   "src": "/instagram/2025-01-16_18049389745900443.jpg",
   "url": "https://www.instagram.com/p/DE5qeK_xsww/",
@@ -1288,78 +1660,6 @@ const photos = [
   "exhibition": null
  },
  {
-  "file": "2024-12-31_18107866984460563.jpg",
-  "src": "/instagram/2024-12-31_18107866984460563.jpg",
-  "url": "https://www.instagram.com/p/DEQEhQ1x0Ve/",
-  "date": "2024-12-31",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Keanu and Shrek never looked so good together. Come see them at our night of music at ZXY Gallery THIS Saturday 1-4-24 with:\n\nknotted\n@knotted_____\n\nHope2\n@___m1ami\n\nTobias\n@5tobias5\n\nnycpony\n@nycpony",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2024-12-24_17942944901926888.jpg",
-  "src": "/instagram/2024-12-24_17942944901926888.jpg",
-  "url": "https://www.instagram.com/p/DD-CNhNxhCV/",
-  "date": "2024-12-24",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Excited to announce a night of music at ZXY Gallery Saturday 1-4-24 with:\n\nknotted\n@knotted_____\n\nHope2\n@___m1ami\n\nTobias\n@5tobias5\n\nnycpony\n@nycpony\n\nFlier by @flagthis\n\ndoors at 7 show at 8",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2024-10-28_18045226928491616.jpg",
-  "src": "/instagram/2024-10-28_18045226928491616.jpg",
-  "url": "https://www.instagram.com/p/DBrksmSRIgD/",
-  "date": "2024-10-28",
-  "mediaType": "carousel",
-  "author": "zxygallery",
-  "caption": "@outershapes playing at our last event! stay tuned for details on our next exhibition and culinary journey “mayoween” oct 30th from 7-10 pm",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2024-09-06_18052079944798678.jpg",
-  "src": "/instagram/2024-09-06_18052079944798678.jpg",
-  "url": "https://www.instagram.com/p/C_lPMSNRhN5/",
-  "date": "2024-09-06",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "work by @ffawo stay tuned for more info on our next group exhibition from 5-8 pm TOMORROW this Saturday September 7th featuring lots of great art and live music 🔥🔥🔥\nshow curated by @curatorial.insta",
-  "credit": null,
-  "artworkBy": "@ffawo",
-  "exhibition": null
- },
- {
-  "file": "2024-09-05_18456777031041246.jpg",
-  "src": "/instagram/2024-09-05_18456777031041246.jpg",
-  "url": "https://www.instagram.com/p/C_jQMCYRId1/",
-  "date": "2024-09-05",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "work by @ef_eichorn stay tuned for more info on our next group exhibition from 5-8 pm this Saturday September 7th featuring lots of great art and live music 🔥🔥🔥\nshow curated by @curatorial.insta",
-  "credit": null,
-  "artworkBy": "@ef_eichorn",
-  "exhibition": null
- },
- {
-  "file": "2024-09-04_18054776977764149.jpg",
-  "src": "/instagram/2024-09-04_18054776977764149.jpg",
-  "url": "https://www.instagram.com/p/C_ghz2oR1-x/",
-  "date": "2024-09-04",
-  "mediaType": "carousel",
-  "author": "zxygallery",
-  "caption": "work by @nudityandteeth  stay tuned for more info on our show from 5-8 pm this Saturday September 7th featuring art and live music 🔥🔥🔥",
-  "credit": null,
-  "artworkBy": "@nudityandteeth",
-  "exhibition": null
- },
- {
   "file": "2024-09-03_17896148256059362.jpg",
   "src": "/instagram/2024-09-03_17896148256059362.jpg",
   "url": "https://www.instagram.com/p/C_eDn7-xIpZ/",
@@ -1369,126 +1669,6 @@ const photos = [
   "caption": "work by @pa_secas  stay tuned for more info on our show from 5-8 pm this Saturday September 7th!",
   "credit": null,
   "artworkBy": "@pa_secas",
-  "exhibition": null
- },
- {
-  "file": "2024-08-08_17992766426672791.jpg",
-  "src": "/instagram/2024-08-08_17992766426672791.jpg",
-  "url": "https://www.instagram.com/p/C-bBkD2RuFc/",
-  "date": "2024-08-08",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Work by @gunlagoon - stay tuned for more info on our next roof event this wednesday from 7-10 pm\n\nMaracaca\nAcrylic on canvas\n36x46 in\n\nIn Maracaca, Dongieux reinterprets a scene from Metallica’s 2024 ",
-  "credit": null,
-  "artworkBy": "@gunlagoon",
-  "exhibition": null
- },
- {
-  "file": "2024-07-15_18046231387865837.jpg",
-  "src": "/instagram/2024-07-15_18046231387865837.jpg",
-  "url": "https://www.instagram.com/p/C9cznmwPJk6/",
-  "date": "2024-07-15",
-  "mediaType": "carousel",
-  "author": "zxygallery",
-  "caption": "scenes from our last rooftop exhibition…stay tuned for more details on our upcoming exhibition July 25th!",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2024-07-01_18023522507194393.jpg",
-  "src": "/instagram/2024-07-01_18023522507194393.jpg",
-  "url": "https://www.instagram.com/p/C85CZ67xWgs/",
-  "date": "2024-07-01",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "work by @pppaaattt.xyz \nshowing tonight from 7-10 pm\n\n“This series of digital artworks is created using a generative algorithm that layers equilateral triangles, the most basic sided shape, to form co",
-  "credit": null,
-  "artworkBy": "@pppaaattt.xyz",
-  "exhibition": null
- },
- {
-  "file": "2024-06-28_18030669338478646.jpg",
-  "src": "/instagram/2024-06-28_18030669338478646.jpg",
-  "url": "https://www.instagram.com/p/C8xhtgJRagF/",
-  "date": "2024-06-28",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "‘The cacophony of late stage liar birds’ by @eliot_lambert - this work will be shown on our roof as part a night performance and exhibitions this monday from 7-9 pm.",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2024-03-21_18063581746508366.jpg",
-  "src": "/instagram/2024-03-21_18063581746508366.jpg",
-  "url": "https://www.instagram.com/p/C4yo20DxmB0/",
-  "date": "2024-03-21",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "work by Gunner Dongieux @gunlagoon \n\nStay tuned for info on more events associated with our latest exhibition “Trad Medium”\n\nPart 1 of our recent artist talk is up online! Link in bio :)\n\nThe Hills Ar",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2024-03-03_18257181106168722.jpg",
-  "src": "/instagram/2024-03-03_18257181106168722.jpg",
-  "url": "https://www.instagram.com/p/C4ENz7Fx00x/",
-  "date": "2024-03-03",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Work by @noeldelesseps\n\nWe are excited to present an artist talk and music by : @torriweidinger  @lucy.rd and @nycpony \nthis Monday from 630 - 9 pm",
-  "credit": null,
-  "artworkBy": "@noeldelesseps",
-  "exhibition": null
- },
- {
-  "file": "2024-03-02_18071304445476032.jpg",
-  "src": "/instagram/2024-03-02_18071304445476032.jpg",
-  "url": "https://www.instagram.com/p/C4CBnnPsPCw/",
-  "date": "2024-03-02",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "work by @saniebokhari \n\nWe are excited to present an artist talk and music by : @torriweidinger  @lucy.rd and @nycpony \nthis Monday from 630 - 9 pm\nstay tuned for more details!",
-  "credit": null,
-  "artworkBy": "@saniebokhari",
-  "exhibition": null
- },
- {
-  "file": "2024-03-01_17956673075733018.jpg",
-  "src": "/instagram/2024-03-01_17956673075733018.jpg",
-  "url": "https://www.instagram.com/p/C3_IvM_xgw8/",
-  "date": "2024-03-01",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "happening this MONDAY from 630-9pm! \n\nmusic by : @torriweidinger  @lucy.rd and @nycpony \n\nstay tuned for more details!",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2024-02-29_17917136543794234.jpg",
-  "src": "/instagram/2024-02-29_17917136543794234.jpg",
-  "url": "https://www.instagram.com/p/C38jSG5R7Re/",
-  "date": "2024-02-29",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Work by @lucius_anhello \n\nStay tuned for details on our next event featuring live music, poetry, and an artist talk!",
-  "credit": null,
-  "artworkBy": "@lucius_anhello",
-  "exhibition": null
- },
- {
-  "file": "2024-02-28_18023369827864920.jpg",
-  "src": "/instagram/2024-02-28_18023369827864920.jpg",
-  "url": "https://www.instagram.com/p/C35x6jYx1CM/",
-  "date": "2024-02-28",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Work by Georgia Hourdas @georgia_hourdas \n\nStay tuned for more info on our Monday Evening event featuring live music, poetry, and an artist talk!\n\nGeorgia Hourdas was born in Tarpon Springs, FL. She b",
-  "credit": null,
-  "artworkBy": null,
   "exhibition": null
  },
  {
@@ -1564,30 +1744,6 @@ const photos = [
   "exhibition": null
  },
  {
-  "file": "2023-09-26_18313717270129256.jpg",
-  "src": "/instagram/2023-09-26_18313717270129256.jpg",
-  "url": "https://www.instagram.com/p/Cxqwip5xMD6/",
-  "date": "2023-09-26",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "@nudityandteeth from our last exhibition …which gets us thinking…about the next meditation event happening TODAY from 6-8 pm come chill! live ambient music from @lambface - Stay tuned for more details",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2023-09-23_18014402593729749.jpg",
-  "src": "/instagram/2023-09-23_18014402593729749.jpg",
-  "url": "https://www.instagram.com/p/CxjdKHVMz__/",
-  "date": "2023-09-23",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "@lino.bern from our last exhibition …which gets us thinking… about the next meditation event happening this week!!! \n📸 : @noukyork",
-  "credit": "@noukyork",
-  "artworkBy": null,
-  "exhibition": null
- },
- {
   "file": "2023-09-21_17994401798212774.jpg",
   "src": "/instagram/2023-09-21_17994401798212774.jpg",
   "url": "https://www.instagram.com/p/Cxd60Zpr3aU/",
@@ -1612,66 +1768,6 @@ const photos = [
   "exhibition": null
  },
  {
-  "file": "2023-08-14_17889917735887259.jpg",
-  "src": "/instagram/2023-08-14_17889917735887259.jpg",
-  "url": "https://www.instagram.com/p/Cv7hZo7OR6F/",
-  "date": "2023-08-14",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "what makes an object an object? isn’t it’s essence a thing of beauty in itself? to exist neutrally is a beautiful and refreshing thing in an overly pretentious world of commoditization. thus there is ",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2023-08-13_18004752088938270.jpg",
-  "src": "/instagram/2023-08-13_18004752088938270.jpg",
-  "url": "https://www.instagram.com/p/Cv5Qmi8LmMD/",
-  "date": "2023-08-13",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "work by @tantapelsin  stay tuned for more details on our next exhibition this Tuesday from 6-9",
-  "credit": null,
-  "artworkBy": "@tantapelsin",
-  "exhibition": null
- },
- {
-  "file": "2023-08-08_18045500386484527.jpg",
-  "src": "/instagram/2023-08-08_18045500386484527.jpg",
-  "url": "https://www.instagram.com/p/CvsqcQ8RN5n/",
-  "date": "2023-08-08",
-  "mediaType": "carousel",
-  "author": "zxygallery",
-  "caption": "a 3 part photo narrative on the delicious art by @em.b.shao STAY tuned for more info on our next exhibition a week from Today, Tuesday August 15th from 6-830!!",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2023-08-03_18100613455333284.jpg",
-  "src": "/instagram/2023-08-03_18100613455333284.jpg",
-  "url": "https://www.instagram.com/p/Cvf8h3ALiRT/",
-  "date": "2023-08-03",
-  "mediaType": "carousel",
-  "author": "zxygallery",
-  "caption": "work by @nazliefee Stay tuned for more details on our next exhibition August 15th",
-  "credit": null,
-  "artworkBy": "@nazliefee",
-  "exhibition": null
- },
- {
-  "file": "2023-06-09_18143853463290433.jpg",
-  "src": "/instagram/2023-06-09_18143853463290433.jpg",
-  "url": "https://www.instagram.com/p/CtR86DARveC/",
-  "date": "2023-06-09",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Save the date! More delicious vibey details to come!",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
   "file": "2022-01-14_17984761621415532.jpg",
   "src": "/instagram/2022-01-14_17984761621415532.jpg",
   "url": "https://www.instagram.com/stories/highlights/17915676230203953/?story_media_id=2751073573133599244",
@@ -1679,18 +1775,6 @@ const photos = [
   "mediaType": "image",
   "author": "zxygallery",
   "caption": "Who thinks NFTs are good for art?",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2022-10-22_17943148169201179.jpg",
-  "src": "/instagram/2022-10-22_17943148169201179.jpg",
-  "url": "https://www.instagram.com/p/CkBH-YarQMH/",
-  "date": "2022-10-22",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "The enchanting work of @ffawo from our last show. Our next show “Sea Friends” is this coming Tuesday from 6-9 pm.",
   "credit": null,
   "artworkBy": null,
   "exhibition": null
@@ -1716,42 +1800,6 @@ const photos = [
   "author": "zxygallery",
   "caption": "@kaitlynshuko performing as @t420babe makes live code generated art!\nOur next exhibition is Aug 20th from 6-9pm\nStay tuned for more details!",
   "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2022-02-15_17931239900058700.jpg",
-  "src": "/instagram/2022-02-15_17931239900058700.jpg",
-  "url": "https://www.instagram.com/p/CaA4vUrPkH6/",
-  "date": "2022-02-15",
-  "mediaType": "carousel",
-  "author": "zxygallery",
-  "caption": "Video still of Performance Artist Jack Shamblin by Eva Mueller shown at our last exhibition “Invoking the Amphibian”. Excited to announce our latest exhibition happening 2-26-22 from 630p to 9pm: *Mei",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2021-11-03_17905114334148186.jpg",
-  "src": "/instagram/2021-11-03_17905114334148186.jpg",
-  "url": "https://www.instagram.com/p/CV00THLFoFL/",
-  "date": "2021-11-03",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "@needsmoreinternet presented “Dressing According to My Horoscope” Oil Pastel on EVA foam  2021 at our last exhibition “Invoking the Amphibian” curated by @cosmicveggie",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2021-09-24_17896840889479087.jpg",
-  "src": "/instagram/2021-09-24_17896840889479087.jpg",
-  "url": "https://www.instagram.com/p/CUN0Mw9l5pJ/",
-  "date": "2021-09-24",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "This is tonight from 630 - 830 pm!\nflyer by @em.b.shao \nmore about the show:\n\nTo build upon the shaky foundations of the current epoch, we must be hybrids. Survival depends on both physical and mental",
-  "credit": "@em.b.shao",
   "artworkBy": null,
   "exhibition": null
  },
@@ -1811,54 +1859,6 @@ const photos = [
   "mediaType": "carousel",
   "author": "zxygallery",
   "caption": "Intersectional feminism is applied in corporate America like a band-aid on a gaping wound which is the misogyny and racism embedded into western civilization. It's too bad that capitalism is too busy ",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2020-02-27_17850506779894594.jpg",
-  "src": "/instagram/2020-02-27_17850506779894594.jpg",
-  "url": "https://www.instagram.com/p/B9E6P5UlbPs/",
-  "date": "2020-02-27",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Excited to have photos exhibited, projected, and discussed this Saturday @zxygallery!\n.\n.\n.\n.\n. .\n.\n:  #artfair #artnews #artmagazine #arte#galeriadearte #art #art🎨 #artefuse #artnerd #artforum #bkart",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2020-02-27_17857931551774391.jpg",
-  "src": "/instagram/2020-02-27_17857931551774391.jpg",
-  "url": "https://www.instagram.com/p/B9E4nv7FoKS/",
-  "date": "2020-02-27",
-  "mediaType": "carousel",
-  "author": "zxygallery",
-  "caption": "Thanks so much @eveparkerfinley and @cal._.fish for performing at ZXY for the Dionysian Jungle Apollonian Fort Installation by @nycpony .\n.\n.\n.\n:  #artfair #artnews #artmagazine #arte#galeriadearte #a",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2020-02-20_17845449205977334.jpg",
-  "src": "/instagram/2020-02-20_17845449205977334.jpg",
-  "url": "https://www.instagram.com/p/B80ExSKFPHo/",
-  "date": "2020-02-20",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Come hang tomorrow!",
-  "credit": null,
-  "artworkBy": null,
-  "exhibition": null
- },
- {
-  "file": "2020-01-24_18123291682065048.jpg",
-  "src": "/instagram/2020-01-24_18123291682065048.jpg",
-  "url": "https://www.instagram.com/p/B7t5p42FBSg/",
-  "date": "2020-01-24",
-  "mediaType": "image",
-  "author": "zxygallery",
-  "caption": "Another shot of our first show “Correlations: Darkness” \nFeaturing: \n@annalise_yuri \n@aphroditenavab \n@anastasiashi_art \n@junaverse \n@nicoleburko \n@nycpony \n@sabetty_h \nCurator: @cosmicveggie .\n.\n.\n.\n",
   "credit": null,
   "artworkBy": null,
   "exhibition": null
