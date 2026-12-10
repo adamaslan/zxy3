@@ -48,7 +48,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "work from group exhibition “horizonality” by:\n@theophilusgaffney - Theo Gaffney \n@mallorywork - Mallory Concetta Smith\n@shellemi1 - Michelle-b-lin",
   "credit": null,
-  "artworkBy": "@theophilusgaffney",
+  "artworkBy": null,
   "exhibition": "horizonality"
  },
  {
@@ -180,7 +180,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "“Spatial Directionality”, group exhibition, is tomorrow Saturday from 6-8 pm\nafter party to follow with live music.\n\nFeaturing work by:\n@larakaradogan \n@jaredfriedman.co.uk \n@1perfectshadow \n@daphkno ",
   "credit": null,
-  "artworkBy": "@larakaradogan",
+  "artworkBy": null,
   "exhibition": "spatial-directionality"
  },
  {
@@ -288,7 +288,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "MAYOWEEN is open BY APPOINTMENT!\nWe still have LOTS of Mayo - Bring a jar we’ll fill you up! work by: @jkbutseriously @gunlagoon @karlakarlakarlazurita @julio.cesar.williams Mayo by: @kewpieusa flyer ",
   "credit": null,
-  "artworkBy": "@jkbutseriously",
+  "artworkBy": null,
   "exhibition": "mayoween"
  },
  {
@@ -840,7 +840,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "Tomorrow! A group photo exhibition: “Supportive Conformation” 7-9 pm featuring work by @byruvan @christina7szy @metametagasm @goosesamuel @lightpalac.e @isaiahsuko @mfin.leesy @gre.gor.y @mielphette a",
   "credit": null,
-  "artworkBy": "@byruvan",
+  "artworkBy": null,
   "exhibition": "supportive-conformation"
  },
  {
@@ -852,7 +852,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "We are very excited for our group photo exhibition “Supportive Conformation” this Saturday (Tomorrow!) from 7-9 pm featuring work by @christina7szy @metametagasm @goosesamuel  @lightpalac.e @isaiahsuk",
   "credit": null,
-  "artworkBy": "@christina7szy",
+  "artworkBy": null,
   "exhibition": "supportive-conformation"
  },
  {
@@ -960,7 +960,7 @@ const photos = [
   "author": "zxygallery",
   "caption": "The sequence continues! DM us to see the works by:\n@marisha.lozada \n@carlamaldonado \n@mfin.leesy \n@noahtavlin \n@willavawang \n\nFlyer by @juju_jaxx \n\nCurator: @cosmicveggie",
   "credit": "@juju_jaxx",
-  "artworkBy": "@marisha.lozada",
+  "artworkBy": null,
   "exhibition": "imagined-sequences"
  },
  {
