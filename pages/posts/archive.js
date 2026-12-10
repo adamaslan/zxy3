@@ -1,166 +1,65 @@
 import Link from "next/link";
 import Head from "next/head";
+import { useRouter } from "next/router";
+import { useMemo } from "react";
+import { setQueryParam } from "../../lib/archiveQuery";
 import Layout from "../../components/layout";
-import { useState } from "react";
+import HighlightText from "../../components/HighlightText";
+import {
+  getExhibitions,
+  getExhibitionPhotos,
+  getCover,
+  getArtists,
+  searchExhibitions,
+  slugifyArtist,
+  ALL_YEARS,
+  ALL_TYPES,
+} from "../../lib/exhibitions";
 
-const SHOWS = [
-  {
-    year: 2025,
-    title: "Horizonality",
-    type: "Group Exhibition",
-    image: "/horizon1.jpg",
-    description:
-      "Horizonality refers to the way soil naturally organizes itself into distinct horizontal layers over time. Just as soil has horizons and each unique plot of land its own specific horizonality, so too does an art exhibition. The ZXY Gallery spring exhibition “Horizonality” explored the various works as akin to soil in a continuous state of mixing new minerals, organisms, spring, and rain water.",
-    artists: [
-      { name: "Josie Girard", instagram: "rugratz4lyfe" },
-      { name: "Theo Gaffney", instagram: "theophilusgaffney" },
-      { name: "Rose Silberman-Gorn", instagram: "rosesilb" },
-      { name: "Mallory Concetta Smith", instagram: "mallorywork" },
-      { name: "Alice Herbert", instagram: "aliceaherbert" },
-      { name: "Kelli Mcguire", instagram: "creepykelli" },
-      { name: "Yue Yuan", instagram: "doitforthething" },
-      { name: "Lucinda Graciela", instagram: "lucindagracielaceramics" },
-      { name: "Michelle-B-Lin", instagram: "shellemi1" },
-      { name: "Mia Grasso", instagram: "miagrasso__" },
-      { name: "Goldfinch Bolton", instagram: "goldfinchbolton.studio" },
-    ],
-    performers: [
-      { name: "Hero Magnus", instagram: "hero.magnus" },
-      { name: "Adam Aslan", instagram: "nycpony" },
-    ],
-  },
-  {
-    year: 2025,
-    title: "Paula De Martino & Rosalie Smith",
-    type: "Two-Person Exhibition",
-    image: null,
-    description:
-      "A two-person exhibition featuring multi-disciplinary artists Paula De Martino and Rosalie Smith at ZXY Gallery in Bushwick.",
-    artists: [
-      { name: "Paula De Martino", instagram: null },
-      { name: "Rosalie Smith", instagram: null },
-    ],
-    performers: [],
-  },
-  {
-    year: 2024,
-    title: "Re-imagined Narrative",
-    type: "Solo Exhibition",
-    image: "/imagined2.jpg",
-    description:
-      "Explores the work of Roman Kalinovski. The paintings are inspired from digital and analog video stills bringing yet another new transformation of the original figure once optimized for view in a movie theater and now within the confines of oil on canvas.",
-    artists: [{ name: "Roman Kalinovski", instagram: null }],
-    performers: [],
-  },
-  {
-    year: 2024,
-    title: "Trad Medium",
-    type: "Group Exhibition",
-    image: "/tradmedium.jpeg",
-    description:
-      "ah yes…the trad medium…the trad use of material…the trad dichotomy of subject and object…the trad decision to figure or abstract…shall we try to escape it? no…not today…we will embrace it…study it…move forth…appreciating…the works…like a successful trad gallery ought to, should do…ZXY Gal at your trad service sir…",
-    artists: [],
-    performers: [],
-  },
-  {
-    year: 2023,
-    title: "Mayoween",
-    type: "Group Exhibition",
-    image: null,
-    description: "A group exhibition and culinary journey. Featuring Kewpie Mayo.",
-    artists: [
-      { name: "Carolyn Colsant", instagram: "jkbutseriously" },
-      { name: "Gunner Dongieux", instagram: "gunlagoon" },
-      { name: "Karla Zurita", instagram: "karlakarlakarlazurita" },
-      { name: "Julio Williams", instagram: "julio.cesar.williams" },
-    ],
-    performers: [],
-  },
-  {
-    year: 2023,
-    title: 'Atonement ||',
-    type: "Group Exhibition",
-    image: "/atone.jpeg",
-    description:
-      "The exhibition seeks to atone via bringing in works that are challenging for the gallery to show for various reasons.",
-    artists: [],
-    performers: [],
-  },
-  {
-    year: 2023,
-    title: "Invoking Pizza",
-    type: "Group Exhibition",
-    image: null,
-    description:
-      "Artists present disparate works deconstructing pizza creating a dialogue a posteriori of inherited tropes exposing latent meaning within pizza and without as pizza is shown to connect with a larger individual and societal sense of identity.",
-    artists: [],
-    performers: [],
-  },
-  {
-    year: 2022,
-    title: "Holiday Market",
-    type: "Group Exhibition / Market",
-    image: null,
-    description: "ZXY Presents a variety of works perfect as Holiday Gifts.",
-    artists: [],
-    performers: [],
-  },
-  {
-    year: 2022,
-    title: "Meaning in Fragility",
-    type: "Group Exhibition",
-    image: null,
-    description:
-      'ZXY Gallery is pleased to announce its latest group exhibition, "Meaning in Fragility", featuring work by Stefanie Guerrero, Lesdavag, and Manuela Riestra. These works speak to the fragility of existence for those embracing contemporary values in a society fueled by problematic interests.',
-    artists: [
-      { name: "Stefanie Guerrero", instagram: null },
-      { name: "Lesdavag", instagram: null },
-      { name: "Manuela Riestra", instagram: null },
-    ],
-    performers: [],
-  },
-  {
-    year: 2022,
-    title: "Natural Ephemera",
-    type: "Group Exhibition",
-    image: null,
-    description:
-      "These works evocative of earthen material were presented on the heavenly confines of the ZXY Gallery roof. Highlighting displacement this exhibition speaks to identity questions often faced by individuals seeking a place of refuge.",
-    artists: [],
-    performers: [],
-  },
-  {
-    year: 2022,
-    title: "Sea Friends",
-    type: "Group Exhibition",
-    image: null,
-    description:
-      'Evoking the beauty and importance of the ocean\'s mysterious depths, the artists of "Sea Friends" bring together a strong vision of what goes into all the aspects of the sea.',
-    artists: [],
-    performers: [],
-  },
-];
+// The archive reads its state from the URL (?q=&year=&type=&artist=&view=),
+// so any filtered view can be shared as a link.
 
-const ALL_YEARS = [...new Set(SHOWS.map((s) => s.year))].sort((a, b) => b - a);
-const ALL_TYPES = [...new Set(SHOWS.map((s) => s.type))].sort();
+export default function Archive({ shows, covers, photoCounts, artists, years, types }) {
+  const router = useRouter();
+  const q = typeof router.query.q === "string" ? router.query.q : "";
+  const year = typeof router.query.year === "string" ? router.query.year : "all";
+  const type = typeof router.query.type === "string" ? router.query.type : "all";
+  const artist = typeof router.query.artist === "string" ? router.query.artist : "all";
+  const view = router.query.view === "timeline" ? "timeline" : "grid";
 
-export default function Archive() {
-  const [yearFilter, setYearFilter] = useState("all");
-  const [typeFilter, setTypeFilter] = useState("all");
-  const [search, setSearch] = useState("");
+  function setParam(name, value) {
+    const query = setQueryParam(router.query, name, value);
+    router.replace({ pathname: router.pathname, query }, undefined, {
+      shallow: true,
+      scroll: false,
+    });
+  }
 
-  const filtered = SHOWS.filter((show) => {
-    const matchYear = yearFilter === "all" || show.year === Number(yearFilter);
-    const matchType = typeFilter === "all" || show.type === typeFilter;
-    const q = search.toLowerCase();
-    const matchSearch =
-      !q ||
-      show.title.toLowerCase().includes(q) ||
-      show.description.toLowerCase().includes(q) ||
-      show.artists.some((a) => a.name.toLowerCase().includes(q)) ||
-      show.performers.some((p) => p.name.toLowerCase().includes(q));
-    return matchYear && matchType && matchSearch;
+  const searchResults = useMemo(() => searchExhibitions(q), [q]);
+
+  const filtered = shows.filter((show) => {
+    if (year !== "all" && show.year !== Number(year)) return false;
+    if (type !== "all" && show.type !== type) return false;
+    if (
+      artist !== "all" &&
+      ![...show.artists, ...show.performers].some(
+        (a) => slugifyArtist(a.instagram || a.name) === artist
+      )
+    )
+      return false;
+    if (q && !searchResults.has(show.slug)) return false;
+    return true;
   });
+
+  const activeFilters = [
+    q && { label: `Search: “${q}”`, clear: () => setParam("q", "") },
+    year !== "all" && { label: `Year: ${year}`, clear: () => setParam("year", "all") },
+    type !== "all" && { label: `Type: ${type}`, clear: () => setParam("type", "all") },
+    artist !== "all" && {
+      label: `Artist: ${(artists.find((a) => a.slug === artist) || {}).display || artist}`,
+      clear: () => setParam("artist", "all"),
+    },
+  ].filter(Boolean);
 
   return (
     <Layout>
@@ -178,109 +77,162 @@ export default function Archive() {
       </Head>
 
       <h1>Shows &amp; Artist Archive</h1>
-      <p>
-        A complete record of every ZXY Gallery exhibition in Bushwick, Brooklyn.
-      </p>
+      <p>An ongoing archive of ZXY Gallery exhibitions in Bushwick, Brooklyn, assembled from gallery records and the gallery's Instagram. Some entries are partial and still being confirmed.</p>
 
       <div style={styles.filters}>
         <input
           type="text"
-          placeholder="Search shows or artists…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search shows, artists or photo captions…"
+          value={q}
+          onChange={(e) => setParam("q", e.target.value)}
           style={styles.searchInput}
+          aria-label="Search the archive"
         />
         <select
-          value={yearFilter}
-          onChange={(e) => setYearFilter(e.target.value)}
+          value={year}
+          onChange={(e) => setParam("year", e.target.value)}
           style={styles.select}
+          aria-label="Filter by year"
         >
           <option value="all">All Years</option>
-          {ALL_YEARS.map((y) => (
+          {years.map((y) => (
             <option key={y} value={y}>{y}</option>
           ))}
         </select>
         <select
-          value={typeFilter}
-          onChange={(e) => setTypeFilter(e.target.value)}
+          value={type}
+          onChange={(e) => setParam("type", e.target.value)}
           style={styles.select}
+          aria-label="Filter by exhibition type"
         >
           <option value="all">All Types</option>
-          {ALL_TYPES.map((t) => (
+          {types.map((t) => (
             <option key={t} value={t}>{t}</option>
           ))}
         </select>
+        <select
+          value={artist}
+          onChange={(e) => setParam("artist", e.target.value)}
+          style={styles.select}
+          aria-label="Filter by artist"
+        >
+          <option value="all">All Artists</option>
+          {artists.map((a) => (
+            <option key={a.slug} value={a.slug}>{a.display}</option>
+          ))}
+        </select>
+        <div style={styles.viewToggle} role="group" aria-label="View">
+          <button
+            style={view === "grid" ? styles.viewActive : styles.viewButton}
+            onClick={() => setParam("view", "grid")}
+          >
+            Grid
+          </button>
+          <button
+            style={view === "timeline" ? styles.viewActive : styles.viewButton}
+            onClick={() => setParam("view", "timeline")}
+          >
+            Timeline
+          </button>
+        </div>
       </div>
+
+      <nav style={styles.yearNav} aria-label="Jump to year">
+        {years.map((y) => (
+          <button
+            key={y}
+            style={year === String(y) ? styles.yearActive : styles.yearButton}
+            onClick={() => setParam("year", year === String(y) ? "all" : String(y))}
+          >
+            {y}
+          </button>
+        ))}
+      </nav>
+
+      {activeFilters.length > 0 && (
+        <div style={styles.chips}>
+          {activeFilters.map((f, i) => (
+            <button key={i} style={styles.chip} onClick={f.clear}>
+              {f.label} ✕
+            </button>
+          ))}
+          <button
+            style={styles.resetAll}
+            onClick={() =>
+              router.replace({ pathname: router.pathname, query: {} }, undefined, {
+                shallow: true,
+                scroll: false,
+              })
+            }
+          >
+            Reset all
+          </button>
+        </div>
+      )}
 
       <p style={styles.count}>
         {filtered.length} show{filtered.length !== 1 ? "s" : ""}
       </p>
 
-      <div style={styles.grid}>
-        {filtered.map((show, i) => (
-          <div key={i} style={styles.card}>
-            {show.image && !show.image.endsWith(".MOV") && (
-              <img
-                src={show.image}
-                alt={show.title}
-                style={styles.cardImage}
-              />
-            )}
-            <div style={styles.cardBody}>
-              <span style={styles.tag}>{show.type}</span>
-              <span style={styles.year}>{show.year}</span>
-              <h2 style={styles.cardTitle}>{show.title}</h2>
-              <p style={styles.desc}>{show.description}</p>
-
-              {show.artists.length > 0 && (
-                <>
-                  <h4 style={styles.sectionLabel}>Artists</h4>
-                  <ul style={styles.list}>
-                    {show.artists.map((a, j) => (
-                      <li key={j}>
-                        {a.instagram ? (
-                          <a
-                            href={`https://www.instagram.com/${a.instagram}/`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {a.name}
-                          </a>
-                        ) : (
-                          a.name
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-
-              {show.performers.length > 0 && (
-                <>
-                  <h4 style={styles.sectionLabel}>Performances &amp; Readings</h4>
-                  <ul style={styles.list}>
-                    {show.performers.map((p, j) => (
-                      <li key={j}>
-                        {p.instagram ? (
-                          <a
-                            href={`https://www.instagram.com/${p.instagram}/`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {p.name}
-                          </a>
-                        ) : (
-                          p.name
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
+      {view === "grid" ? (
+        <div style={styles.grid}>
+          {filtered.map((show) => {
+            const hit = q ? searchResults.get(show.slug) : null;
+            return (
+              <Link
+                key={show.slug}
+                href={`/posts/exhibitions/${show.slug}`}
+                style={styles.card}
+              >
+                {covers[show.slug] && (
+                  <img
+                    src={covers[show.slug]}
+                    alt={show.title}
+                    style={styles.cardImage}
+                    loading="lazy"
+                  />
+                )}
+                <div style={styles.cardBody}>
+                  <span style={styles.tag}>{show.type}</span>
+                  <span style={styles.year}>
+                    {show.year}
+                    {show.yearConfirmed === false && (
+                      <span style={styles.unconfirmed}> (year to be confirmed)</span>
+                    )}
+                  </span>
+                  <h2 style={styles.cardTitle}>
+                    <HighlightText text={show.title} query={q} />
+                  </h2>
+                  {show.description ? (
+                    <p style={styles.desc}>
+                      <HighlightText text={truncate(show.description, 220)} query={q} />
+                    </p>
+                  ) : (
+                    <p style={styles.tbc}>Details to be confirmed with the gallery.</p>
+                  )}
+                  {photoCounts[show.slug] > 0 && (
+                    <span style={styles.photoCount}>
+                      {photoCounts[show.slug]} photo{photoCounts[show.slug] !== 1 ? "s" : ""}
+                    </span>
+                  )}
+                  {hit && hit.captionHits.length > 0 && (
+                    <p style={styles.captionHit}>
+                      In photo captions: “
+                      <HighlightText
+                        text={truncate(hit.captionHits[0].caption.replace(/\s+/g, " "), 140)}
+                        query={q}
+                      />
+                      ”
+                    </p>
+                  )}
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      ) : (
+        <TimelineView shows={filtered} covers={covers} q={q} searchResults={searchResults} />
+      )}
 
       {filtered.length === 0 && (
         <p style={{ textAlign: "center", color: "#999", marginTop: "2rem" }}>
@@ -305,12 +257,74 @@ export default function Archive() {
   );
 }
 
+function TimelineView({ shows, covers, q, searchResults }) {
+  const byYear = new Map();
+  for (const show of shows) {
+    if (!byYear.has(show.year)) byYear.set(show.year, []);
+    byYear.get(show.year).push(show);
+  }
+  const years = [...byYear.keys()].sort((a, b) => b - a);
+  return (
+    <div>
+      {years.map((y) => (
+        <section key={y} style={styles.timelineYear}>
+          <h2 style={styles.timelineYearLabel}>{y}</h2>
+          <div style={styles.timelineTrack}>
+            {byYear.get(y).map((show) => (
+              <Link
+                key={show.slug}
+                href={`/posts/exhibitions/${show.slug}`}
+                style={styles.timelineItem}
+              >
+                <span style={styles.timelineDot} aria-hidden="true" />
+                <span style={styles.timelineDate}>
+                  {show.dates?.text || ""}
+                </span>
+                <span style={styles.timelineTitle}>
+                  <HighlightText text={show.title} query={q} />
+                </span>
+                <span style={styles.timelineType}>{show.type}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function truncate(text, max) {
+  return text.length > max ? text.slice(0, max - 1) + "…" : text;
+}
+
+export async function getStaticProps() {
+  const shows = getExhibitions();
+  const covers = {};
+  const photoCounts = {};
+  for (const show of shows) {
+    covers[show.slug] = getCover(show);
+    photoCounts[show.slug] = getExhibitionPhotos(show.slug).length;
+  }
+  const artists = getArtists().sort((a, b) => a.display.localeCompare(b.display));
+  return {
+    props: {
+      shows,
+      covers,
+      photoCounts,
+      artists,
+      years: ALL_YEARS,
+      types: ALL_TYPES,
+    },
+  };
+}
+
 const styles = {
   filters: {
     display: "flex",
     flexWrap: "wrap",
     gap: "0.75rem",
     margin: "1.5rem 0 0.5rem",
+    alignItems: "center",
   },
   searchInput: {
     padding: "0.5rem 0.75rem",
@@ -328,11 +342,71 @@ const styles = {
     background: "#fff",
     cursor: "pointer",
   },
-  count: {
-    color: "#666",
-    fontSize: "0.9rem",
-    margin: "0.25rem 0 1rem",
+  viewToggle: { display: "flex", gap: "0.25rem" },
+  viewButton: {
+    padding: "0.5rem 0.9rem",
+    border: "1px solid #ccc",
+    background: "#fff",
+    borderRadius: "6px",
+    cursor: "pointer",
   },
+  viewActive: {
+    padding: "0.5rem 0.9rem",
+    border: "1px solid #333",
+    background: "#333",
+    color: "#fff",
+    borderRadius: "6px",
+    cursor: "pointer",
+  },
+  yearNav: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "0.4rem",
+    margin: "0.75rem 0 0",
+  },
+  yearButton: {
+    border: "none",
+    background: "none",
+    color: "#666",
+    cursor: "pointer",
+    fontSize: "0.95rem",
+    padding: "0.15rem 0.4rem",
+    textDecoration: "underline",
+  },
+  yearActive: {
+    border: "none",
+    background: "none",
+    color: "#f30000c0",
+    fontWeight: 700,
+    cursor: "pointer",
+    fontSize: "0.95rem",
+    padding: "0.15rem 0.4rem",
+    textDecoration: "underline",
+  },
+  chips: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "0.5rem",
+    margin: "0.75rem 0 0",
+    alignItems: "center",
+  },
+  chip: {
+    border: "1px solid #ddd",
+    background: "#f6f6f6",
+    borderRadius: "999px",
+    padding: "0.2rem 0.7rem",
+    fontSize: "0.85rem",
+    cursor: "pointer",
+  },
+  resetAll: {
+    border: "none",
+    background: "none",
+    color: "#f30000c0",
+    cursor: "pointer",
+    fontSize: "0.85rem",
+    textDecoration: "underline",
+  },
+  count: { color: "#666", fontSize: "0.9rem", margin: "0.5rem 0 1rem" },
   grid: {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
@@ -344,13 +418,10 @@ const styles = {
     overflow: "hidden",
     display: "flex",
     flexDirection: "column",
-    transition: "border-color 0.15s ease",
+    textDecoration: "none",
+    color: "inherit",
   },
-  cardImage: {
-    width: "100%",
-    height: "200px",
-    objectFit: "cover",
-  },
+  cardImage: { width: "100%", height: "200px", objectFit: "cover" },
   cardBody: {
     padding: "1.25rem",
     display: "flex",
@@ -365,31 +436,42 @@ const styles = {
     color: "#f30000c0",
     fontWeight: 600,
   },
-  year: {
+  year: { fontSize: "0.8rem", color: "#999" },
+  unconfirmed: { fontStyle: "italic", color: "#bbb" },
+  cardTitle: { margin: "0.25rem 0 0.5rem", fontSize: "1.25rem" },
+  desc: { fontSize: "0.9rem", lineHeight: 1.5, color: "#444", margin: 0 },
+  tbc: { fontSize: "0.9rem", color: "#aaa", fontStyle: "italic", margin: 0 },
+  photoCount: { fontSize: "0.8rem", color: "#888" },
+  captionHit: {
     fontSize: "0.8rem",
-    color: "#999",
+    color: "#666",
+    background: "#fafafa",
+    borderRadius: "6px",
+    padding: "0.4rem 0.6rem",
+    margin: "0.25rem 0 0",
   },
-  cardTitle: {
-    margin: "0.25rem 0 0.5rem",
-    fontSize: "1.25rem",
+  timelineYear: { marginBottom: "2rem" },
+  timelineYearLabel: { borderBottom: "1px solid #eee", paddingBottom: "0.25rem" },
+  timelineTrack: { display: "flex", flexDirection: "column" },
+  timelineItem: {
+    display: "flex",
+    alignItems: "baseline",
+    gap: "0.75rem",
+    padding: "0.6rem 0",
+    borderBottom: "1px solid #f4f4f4",
+    textDecoration: "none",
+    color: "inherit",
+    flexWrap: "wrap",
   },
-  desc: {
-    fontSize: "0.9rem",
-    lineHeight: 1.5,
-    color: "#444",
-    margin: 0,
+  timelineDot: {
+    width: "8px",
+    height: "8px",
+    borderRadius: "50%",
+    background: "#f30000c0",
+    flexShrink: 0,
+    alignSelf: "center",
   },
-  sectionLabel: {
-    margin: "0.75rem 0 0.25rem",
-    fontSize: "0.85rem",
-    textTransform: "uppercase",
-    letterSpacing: "0.06em",
-    color: "#888",
-  },
-  list: {
-    margin: 0,
-    paddingLeft: "1.2rem",
-    fontSize: "0.9rem",
-    lineHeight: 1.7,
-  },
+  timelineDate: { color: "#999", fontSize: "0.85rem", minWidth: "180px" },
+  timelineTitle: { fontWeight: 600 },
+  timelineType: { color: "#888", fontSize: "0.85rem" },
 };
