@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { setQueryParam } from "../../lib/archiveQuery";
 import Layout from "../../components/layout";
 import HighlightText from "../../components/HighlightText";
+import archiveStyles from "../../styles/archive.module.css";
 import {
   getExhibitions,
   getExhibitionPhotos,
@@ -64,7 +65,7 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
   return (
     <Layout>
       <Head>
-        <title>Shows & Artist Archive — ZXY Gallery</title>
+        <title>Past Exhibitions | ZXY Gallery</title>
         <link rel="icon" href="/favicon.ico" />
         <meta
           name="description"
@@ -76,169 +77,150 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
         />
       </Head>
 
-      <h1>Shows &amp; Artist Archive</h1>
-      <p>An ongoing archive of ZXY Gallery exhibitions in Bushwick, Brooklyn, assembled from gallery records and the gallery's Instagram. Some entries are partial and still being confirmed.</p>
+      <div className={archiveStyles.timesArchive}>
+      <h1 className={archiveStyles.pageTitle}>Past Exhibitions</h1>
+      <p className={archiveStyles.intro}>An ongoing archive of ZXY Gallery exhibitions in Bushwick, Brooklyn, assembled from gallery records and the gallery's Instagram. Some entries are partial and still being confirmed.</p>
 
-      <div style={styles.filters}>
-        <input
-          type="text"
-          placeholder="Search shows, artists or photo captions…"
-          value={q}
-          onChange={(e) => setParam("q", e.target.value)}
-          style={styles.searchInput}
-          aria-label="Search the archive"
-        />
-        <select
-          value={year}
-          onChange={(e) => setParam("year", e.target.value)}
-          style={styles.select}
-          aria-label="Filter by year"
-        >
-          <option value="all">All Years</option>
-          {years.map((y) => (
-            <option key={y} value={y}>{y}</option>
-          ))}
-        </select>
-        <select
-          value={type}
-          onChange={(e) => setParam("type", e.target.value)}
-          style={styles.select}
-          aria-label="Filter by exhibition type"
-        >
-          <option value="all">All Types</option>
-          {types.map((t) => (
-            <option key={t} value={t}>{t}</option>
-          ))}
-        </select>
-        <select
-          value={artist}
-          onChange={(e) => setParam("artist", e.target.value)}
-          style={styles.select}
-          aria-label="Filter by artist"
-        >
-          <option value="all">All Artists</option>
-          {artists.map((a) => (
-            <option key={a.slug} value={a.slug}>{a.display}</option>
-          ))}
-        </select>
-        <div style={styles.viewToggle} role="group" aria-label="View">
-          <button
-            style={view === "grid" ? styles.viewActive : styles.viewButton}
-            onClick={() => setParam("view", "grid")}
-          >
-            Grid
-          </button>
-          <button
-            style={view === "timeline" ? styles.viewActive : styles.viewButton}
-            onClick={() => setParam("view", "timeline")}
-          >
-            Timeline
-          </button>
-        </div>
-      </div>
-
-      <nav style={styles.yearNav} aria-label="Jump to year">
-        {years.map((y) => (
-          <button
-            key={y}
-            style={year === String(y) ? styles.yearActive : styles.yearButton}
-            onClick={() => setParam("year", year === String(y) ? "all" : String(y))}
-          >
-            {y}
-          </button>
-        ))}
-      </nav>
-
-      {activeFilters.length > 0 && (
-        <div style={styles.chips}>
-          {activeFilters.map((f, i) => (
-            <button key={i} style={styles.chip} onClick={f.clear}>
-              {f.label} ✕
-            </button>
-          ))}
-          <button
-            style={styles.resetAll}
-            onClick={() =>
-              router.replace({ pathname: router.pathname, query: {} }, undefined, {
-                shallow: true,
-                scroll: false,
-              })
-            }
-          >
-            Reset all
-          </button>
-        </div>
-      )}
-
-      <p style={styles.count}>
-        {filtered.length} show{filtered.length !== 1 ? "s" : ""}
-      </p>
-
-      {view === "grid" ? (
-        <div style={styles.grid}>
-          {filtered.map((show) => {
-            const hit = q ? searchResults.get(show.slug) : null;
-            return (
-              <Link
-                key={show.slug}
-                href={`/posts/exhibitions/${show.slug}`}
-                style={styles.card}
+      <div className={archiveStyles.layout}>
+        <nav className={archiveStyles.sidebar} aria-label="Exhibition archive navigation">
+          <h2>Browse by year</h2>
+          <ul className={archiveStyles.years}>
+            {["all", ...years.map(String)].map((y) => (
+              <li key={y}>
+                <button
+                  type="button"
+                  aria-pressed={year === y}
+                  onClick={() => setParam("year", y)}
+                >
+                  {y === "all" ? "All years" : y}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <ul className={archiveStyles.related}>
+            <li><Link href="/posts/pastshows-classic">Original listings and artwork search</Link></li>
+            <li><Link href="/">Back to the gallery homepage</Link></li>
+          </ul>
+        </nav>
+        <main className={archiveStyles.results}>
+          <div className={archiveStyles.filters}>
+            <div className={archiveStyles.searchBox}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4.5 4.5" /></svg>
+              <input type="search" placeholder="Search the archive" value={q}
+                onChange={(event) => setParam("q", event.target.value)}
+                aria-label="Search shows, artists and photo captions" />
+            </div>
+            <ArchiveFilters {...{ artist, artists, type, types, setParam }} />
+            <div style={styles.viewToggle} role="group" aria-label="View">
+              <button
+                style={view === "grid" ? styles.viewActive : styles.viewButton}
+                aria-pressed={view === "grid"}
+                onClick={() => setParam("view", "grid")}
               >
-                {covers[show.slug] && (
-                  <img
-                    src={covers[show.slug]}
-                    alt={show.title}
-                    style={styles.cardImage}
-                    loading="lazy"
-                  />
-                )}
-                <div style={styles.cardBody}>
-                  <span style={styles.tag}>{show.type}</span>
-                  <span style={styles.year}>
-                    {show.year}
-                    {show.yearConfirmed === false && (
-                      <span style={styles.unconfirmed}> (year to be confirmed)</span>
-                    )}
-                  </span>
-                  <h2 style={styles.cardTitle}>
-                    <HighlightText text={show.title} query={q} />
-                  </h2>
-                  {show.description ? (
-                    <p style={styles.desc}>
-                      <HighlightText text={truncate(show.description, 220)} query={q} />
-                    </p>
-                  ) : (
-                    <p style={styles.tbc}>Details to be confirmed with the gallery.</p>
-                  )}
-                  {photoCounts[show.slug] > 0 && (
-                    <span style={styles.photoCount}>
-                      {photoCounts[show.slug]} photo{photoCounts[show.slug] !== 1 ? "s" : ""}
-                    </span>
-                  )}
-                  {hit && hit.captionHits.length > 0 && (
-                    <p style={styles.captionHit}>
-                      In photo captions: “
-                      <HighlightText
-                        text={truncate(hit.captionHits[0].caption.replace(/\s+/g, " "), 140)}
-                        query={q}
-                      />
-                      ”
-                    </p>
-                  )}
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      ) : (
-        <TimelineView shows={filtered} covers={covers} q={q} searchResults={searchResults} />
-      )}
+                Grid
+              </button>
+              <button
+                style={view === "timeline" ? styles.viewActive : styles.viewButton}
+                aria-pressed={view === "timeline"}
+                onClick={() => setParam("view", "timeline")}
+              >
+                Timeline
+              </button>
+            </div>
+          </div>
 
-      {filtered.length === 0 && (
-        <p style={{ textAlign: "center", color: "#999", marginTop: "2rem" }}>
-          No shows match your search.
-        </p>
-      )}
+          {activeFilters.length > 0 && (
+            <div style={styles.chips}>
+              {activeFilters.map((f, i) => (
+                <button key={i} style={styles.chip} onClick={f.clear}>
+                  {f.label} ✕
+                </button>
+              ))}
+              <button
+                style={styles.resetAll}
+                onClick={() =>
+                  router.replace({ pathname: router.pathname, query: {} }, undefined, {
+                    shallow: true,
+                    scroll: false,
+                  })
+                }
+              >
+                Reset all
+              </button>
+            </div>
+          )}
+
+          <p style={styles.count} aria-live="polite">
+            {filtered.length} show{filtered.length !== 1 ? "s" : ""}
+          </p>
+
+          {view === "grid" ? (
+            <div style={styles.grid}>
+              {filtered.map((show) => {
+                const hit = q ? searchResults.get(show.slug) : null;
+                return (
+                  <Link
+                    key={show.slug}
+                    href={`/posts/exhibitions/${show.slug}`}
+                    style={styles.card}
+                  >
+                    {covers[show.slug] && (
+                      <img
+                        src={covers[show.slug]}
+                        alt={show.title}
+                        style={styles.cardImage}
+                        loading="lazy"
+                      />
+                    )}
+                    <div style={styles.cardBody}>
+                      <span style={styles.tag}>{show.type}</span>
+                      <span style={styles.year}>
+                        {show.year}
+                        {show.yearConfirmed === false && (
+                          <span style={styles.unconfirmed}> (year to be confirmed)</span>
+                        )}
+                      </span>
+                      <h2 style={styles.cardTitle}>
+                        <HighlightText text={show.title} query={q} />
+                      </h2>
+                      {show.description ? (
+                        <p style={styles.desc}>
+                          <HighlightText text={truncate(show.description, 220)} query={q} />
+                        </p>
+                      ) : (
+                        <p style={styles.tbc}>Details to be confirmed with the gallery.</p>
+                      )}
+                      {photoCounts[show.slug] > 0 && (
+                        <span style={styles.photoCount}>
+                          {photoCounts[show.slug]} photo{photoCounts[show.slug] !== 1 ? "s" : ""}
+                        </span>
+                      )}
+                      {hit && hit.captionHits.length > 0 && (
+                        <p style={styles.captionHit}>
+                          In photo captions: “
+                          <HighlightText
+                            text={truncate(hit.captionHits[0].caption.replace(/\s+/g, " "), 140)}
+                            query={q}
+                          />
+                          ”
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <TimelineView shows={filtered} covers={covers} q={q} searchResults={searchResults} />
+          )}
+
+          {filtered.length === 0 && (
+            <p style={{ textAlign: "center", color: "#999", marginTop: "2rem" }}>
+              No shows match your search.
+            </p>
+          )}
+        </main>
+      </div>
 
       <p style={{ marginTop: "2rem" }}>
         Find more on our Instagram{" "}
@@ -250,10 +232,74 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
           @zxygallery
         </a>
       </p>
-      <h3>
-        <Link href="/">Back to home</Link>
-      </h3>
+      </div>
     </Layout>
+  );
+}
+
+function ArchiveFilters({ artist, artists, type, types, setParam }) {
+  const [open, setOpen] = useState(false);
+  const [artistQuery, setArtistQuery] = useState("");
+  const panel = useRef(null);
+  const toggle = useRef(null);
+  const active = Number(type !== "all") + Number(artist !== "all");
+  const matches = artists.filter((item) => item.display.toLowerCase().includes(artistQuery.trim().toLowerCase()));
+
+  function close(returnFocus = false) {
+    setOpen(false);
+    setArtistQuery("");
+    if (returnFocus) toggle.current?.focus();
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event) => { if (!panel.current?.contains(event.target)) close(); };
+    const escape = (event) => { if (event.key === "Escape") { event.preventDefault(); close(true); } };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  return (
+    <div className={archiveStyles.dropdown} ref={panel}>
+      <button type="button" className={archiveStyles.dropdownToggle} ref={toggle}
+        aria-expanded={open} aria-controls="archive-filter-panel"
+        onClick={() => open ? close() : setOpen(true)}>
+        Filters{active ? ` (${active})` : ""}
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+      </button>
+      {open && (
+        <div id="archive-filter-panel" className={archiveStyles.dropdownPanel}>
+          <div className={archiveStyles.popupHeader}>
+            <h2>Refine your search</h2>
+            <button type="button" aria-label="Close filters" onClick={() => close(true)}>✕</button>
+          </div>
+          <label className={archiveStyles.filterLabel}>Exhibition type
+            <select value={type} onChange={(event) => setParam("type", event.target.value)}>
+              <option value="all">All types</option>
+              {types.map((t) => <option key={t} value={t}>{t}</option>)}
+            </select>
+          </label>
+          <label className={archiveStyles.filterLabel}>Artist
+            <input type="search" value={artistQuery} placeholder="Find an artist by name"
+              onChange={(event) => setArtistQuery(event.target.value)} />
+          </label>
+          <div className={archiveStyles.artistOptions}>
+            {!artistQuery.trim() && <button type="button" aria-pressed={artist === "all"}
+              onClick={() => setParam("artist", "all")}>All artists</button>}
+            {matches.map(({ slug, display }) => (
+              <button key={slug} type="button" aria-pressed={artist === slug}
+                onClick={() => setParam("artist", slug)}>{display}</button>
+            ))}
+            {!matches.length && <p>No matching artists.</p>}
+          </div>
+          <button type="button" className={archiveStyles.done} onClick={() => close(true)}>Done</button>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -319,29 +365,6 @@ export async function getStaticProps() {
 }
 
 const styles = {
-  filters: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "0.75rem",
-    margin: "1.5rem 0 0.5rem",
-    alignItems: "center",
-  },
-  searchInput: {
-    padding: "0.5rem 0.75rem",
-    fontSize: "1rem",
-    border: "1px solid #ccc",
-    borderRadius: "6px",
-    flexGrow: 1,
-    minWidth: "200px",
-  },
-  select: {
-    padding: "0.5rem 0.75rem",
-    fontSize: "1rem",
-    border: "1px solid #ccc",
-    borderRadius: "6px",
-    background: "#fff",
-    cursor: "pointer",
-  },
   viewToggle: { display: "flex", gap: "0.25rem" },
   viewButton: {
     padding: "0.5rem 0.9rem",
@@ -357,31 +380,6 @@ const styles = {
     color: "#fff",
     borderRadius: "6px",
     cursor: "pointer",
-  },
-  yearNav: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "0.4rem",
-    margin: "0.75rem 0 0",
-  },
-  yearButton: {
-    border: "none",
-    background: "none",
-    color: "#666",
-    cursor: "pointer",
-    fontSize: "0.95rem",
-    padding: "0.15rem 0.4rem",
-    textDecoration: "underline",
-  },
-  yearActive: {
-    border: "none",
-    background: "none",
-    color: "#f30000c0",
-    fontWeight: 700,
-    cursor: "pointer",
-    fontSize: "0.95rem",
-    padding: "0.15rem 0.4rem",
-    textDecoration: "underline",
   },
   chips: {
     display: "flex",
@@ -409,7 +407,7 @@ const styles = {
   count: { color: "#666", fontSize: "0.9rem", margin: "0.5rem 0 1rem" },
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))",
     gap: "1.5rem",
   },
   card: {
