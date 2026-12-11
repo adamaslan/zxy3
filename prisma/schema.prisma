@@ -91,7 +91,7 @@ model Artwork {
   createdAt            DateTime  @default(now())
   updatedAt            DateTime  @updatedAt
 
-  artist               Artist    @relation(fields: [artist_id], references: [id], onDelete: Cascade)
+  artist               Artist    @relation(fields: [artist_id], references: [id])
 
   @@map("artworks")
 }
