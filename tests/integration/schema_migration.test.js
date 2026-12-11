@@ -189,9 +189,9 @@ describe('Schema Migration (P01)', () => {
       await prisma.artist.delete({ where: { id: artist.id } });
     });
 
-    test('should cascade delete artworks when artist deleted', async () => {
+    test('should enforce referential integrity on artist delete', async () => {
       const artist = await prisma.artist.create({
-        data: { name: `Cascade Test ${Date.now()}` }
+        data: { name: `Integrity Test ${Date.now()}` }
       });
 
       const artwork = await prisma.artwork.create({
@@ -202,15 +202,20 @@ describe('Schema Migration (P01)', () => {
         }
       });
 
-      // Delete artist
+      // The schema declares no cascade: deleting an artist while artworks
+      // reference it must be rejected by the foreign key
+      await expect(
+        prisma.artist.delete({ where: { id: artist.id } })
+      ).rejects.toThrow();
+
+      // Deleting the artwork first unblocks the artist delete
+      await prisma.artwork.delete({ where: { id: artwork.id } });
       await prisma.artist.delete({ where: { id: artist.id } });
 
-      // Artwork should be deleted too
-      const deletedArtwork = await prisma.artwork.findUnique({
-        where: { id: artwork.id }
+      const deletedArtist = await prisma.artist.findUnique({
+        where: { id: artist.id }
       });
-
-      expect(deletedArtwork).toBeNull();
+      expect(deletedArtist).toBeNull();
     });
 
   });
