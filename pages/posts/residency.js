@@ -60,11 +60,8 @@ export default function Residency() {
               >
                 @zxygallery
               </a>{" "}
-              to find out about more specifics &mdash; including how we may be able
-              to help with lodging &mdash; or email{" "}
-              <a href="mailto:contact@zxygallery.com">contact@zxygallery.com</a>{" "}
               with a short introduction, a link to your work, and what you would
-              like to make during the residency.
+              like to make during the residency. You can also ask about lodging.
             </p>
 
             <br />
