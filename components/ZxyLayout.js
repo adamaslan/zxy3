@@ -9,7 +9,6 @@ export const garamond = EB_Garamond({ subsets: ["latin"], display: "swap" });
 
 const LINKS = [
   { href: "/posts/pastshows", label: "Exhibitions" },
-  { href: "/posts/artists", label: "Artists" },
   { href: "/posts/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
