@@ -55,10 +55,7 @@ export default function About() {
         <br />
         <br />
         <h2>
-          We provide services to other artists and curators to help them navigate the art world. These services focus on using data and technology to further artist careers and gallery operations. Here is an example of a live database we created  <a href="/posts/about-artists" className="card">
-            <h3>Artist DB</h3>
-            <p>click here</p>
-          </a>.
+          We provide services to other artists and curators to help them navigate the art world. These services focus on using data and technology to further artist careers and gallery operations.
         </h2>
         <br />
         <br />
