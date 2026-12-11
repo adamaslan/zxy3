@@ -7,6 +7,9 @@
  * - No duplicate artists
  * - Referential integrity maintained
  * - Backward compatibility working
+ *
+ * NOTE: model and field references are aligned with prisma/schema.prisma
+ * (the v2 schema). The CI database is created from that schema.
  */
 
 const { PrismaClient } = require('@prisma/client');
@@ -21,8 +24,8 @@ describe('Schema Migration (P01)', () => {
   // =====================================================================
 
   beforeAll(async () => {
-    console.log('\n📄 Starting schema migration tests...');
-    // Migrations should already be run via: npx prisma migrate deploy
+    console.log('\nStarting schema migration tests...');
+    // Schema is created from prisma/schema.prisma by CI before this suite runs
   });
 
   afterAll(async () => {
@@ -36,59 +39,27 @@ describe('Schema Migration (P01)', () => {
   describe('Table Structure', () => {
 
     test('should have artists table', async () => {
-      const result = await prisma.$executeRaw`
+      const result = await prisma.$queryRaw`
         SELECT table_name FROM information_schema.tables
         WHERE table_schema = 'public' AND table_name = 'artists'
       `;
-      expect(result).toBeDefined();
+      expect(result).toHaveLength(1);
     });
 
     test('should have artworks table', async () => {
-      const result = await prisma.$executeRaw`
+      const result = await prisma.$queryRaw`
         SELECT table_name FROM information_schema.tables
         WHERE table_schema = 'public' AND table_name = 'artworks'
       `;
-      expect(result).toBeDefined();
-    });
-
-    test('should have gallery_sources table', async () => {
-      const result = await prisma.$executeRaw`
-        SELECT table_name FROM information_schema.tables
-        WHERE table_schema = 'public' AND table_name = 'gallery_sources'
-      `;
-      expect(result).toBeDefined();
+      expect(result).toHaveLength(1);
     });
 
     test('should have artist_metrics table', async () => {
-      const result = await prisma.$executeRaw`
+      const result = await prisma.$queryRaw`
         SELECT table_name FROM information_schema.tables
         WHERE table_schema = 'public' AND table_name = 'artist_metrics'
       `;
-      expect(result).toBeDefined();
-    });
-
-    test('should have price_predictions table', async () => {
-      const result = await prisma.$executeRaw`
-        SELECT table_name FROM information_schema.tables
-        WHERE table_schema = 'public' AND table_name = 'price_predictions'
-      `;
-      expect(result).toBeDefined();
-    });
-
-    test('should have artist_events table', async () => {
-      const result = await prisma.$executeRaw`
-        SELECT table_name FROM information_schema.tables
-        WHERE table_schema = 'public' AND table_name = 'artist_events'
-      `;
-      expect(result).toBeDefined();
-    });
-
-    test('should have audit_log table', async () => {
-      const result = await prisma.$executeRaw`
-        SELECT table_name FROM information_schema.tables
-        WHERE table_schema = 'public' AND table_name = 'audit_log'
-      `;
-      expect(result).toBeDefined();
+      expect(result).toHaveLength(1);
     });
 
   });
@@ -100,29 +71,25 @@ describe('Schema Migration (P01)', () => {
   describe('Data Integrity', () => {
 
     test('should have no NULL artist names', async () => {
-      const count = await prisma.artist.count({
-        where: {
-          name: null
-        }
-      });
-      expect(count).toBe(0);
+      const result = await prisma.$queryRaw`
+        SELECT COUNT(*)::int AS count FROM artists WHERE name IS NULL
+      `;
+      expect(result[0].count).toBe(0);
     });
 
-    test('should have no NULL artistId in artworks', async () => {
-      const count = await prisma.artwork.count({
-        where: {
-          artistId: null
-        }
-      });
-      expect(count).toBe(0);
+    test('should have no NULL artist_id in artworks', async () => {
+      const result = await prisma.$queryRaw`
+        SELECT COUNT(*)::int AS count FROM artworks WHERE artist_id IS NULL
+      `;
+      expect(result[0].count).toBe(0);
     });
 
     test('should have no orphaned artworks (FK integrity)', async () => {
-      const orphaned = await prisma.artwork.findMany({
-        where: {
-          artist: null
-        }
-      });
+      const orphaned = await prisma.$queryRaw`
+        SELECT a.id FROM artworks a
+        LEFT JOIN artists ar ON ar.id = a.artist_id
+        WHERE ar.id IS NULL
+      `;
       expect(orphaned).toHaveLength(0);
     });
 
@@ -153,8 +120,7 @@ describe('Schema Migration (P01)', () => {
       const artist = await prisma.artist.create({
         data: {
           name: `Test Artist ${Date.now()}`,
-          bio: 'Test bio',
-          portfolioUrl: 'https://test.com'
+          bio: 'Test bio'
         }
       });
       expect(artist.id).toBeDefined();
@@ -175,14 +141,14 @@ describe('Schema Migration (P01)', () => {
       // Create artwork
       const artwork = await prisma.artwork.create({
         data: {
-          artistId: artist.id,
-          medium1: 'Oil on Canvas',
-          priceRange: '$5K-25K'
+          artist_id: artist.id,
+          medium: 'Oil on Canvas',
+          price_range: '$5K-25K'
         }
       });
 
       expect(artwork.id).toBeDefined();
-      expect(artwork.artistId).toBe(artist.id);
+      expect(artwork.artist_id).toBe(artist.id);
 
       // Cleanup
       await prisma.artwork.delete({ where: { id: artwork.id } });
@@ -204,9 +170,9 @@ describe('Schema Migration (P01)', () => {
 
       const artwork = await prisma.artwork.create({
         data: {
-          artistId: artist.id,
-          medium1: 'Watercolor',
-          priceRange: '$1K-5K'
+          artist_id: artist.id,
+          medium: 'Watercolor',
+          price_range: '$1K-5K'
         }
       });
 
@@ -230,9 +196,9 @@ describe('Schema Migration (P01)', () => {
 
       const artwork = await prisma.artwork.create({
         data: {
-          artistId: artist.id,
-          medium1: 'Digital',
-          priceRange: '$500-1K'
+          artist_id: artist.id,
+          medium: 'Digital',
+          price_range: '$500-1K'
         }
       });
 
@@ -250,39 +216,7 @@ describe('Schema Migration (P01)', () => {
   });
 
   // =====================================================================
-  // Test Suite 5: Audit Logging
-  // =====================================================================
-
-  describe('Audit Logging', () => {
-
-    test('should support audit_log table', async () => {
-      const count = await prisma.auditLog.count();
-      expect(typeof count).toBe('number');
-      expect(count).toBeGreaterThanOrEqual(0);
-    });
-
-    test('should allow creating audit log entries', async () => {
-      const auditEntry = await prisma.auditLog.create({
-        data: {
-          tableName: 'artists',
-          recordId: 1n,
-          action: 'INSERT',
-          newValues: { name: 'Test' },
-          changedBy: 'test_user'
-        }
-      });
-
-      expect(auditEntry.id).toBeDefined();
-      expect(auditEntry.action).toBe('INSERT');
-
-      // Cleanup
-      await prisma.auditLog.delete({ where: { id: auditEntry.id } });
-    });
-
-  });
-
-  // =====================================================================
-  // Test Suite 6: Performance
+  // Test Suite 5: Performance
   // =====================================================================
 
   describe('Performance', () => {
@@ -300,28 +234,28 @@ describe('Schema Migration (P01)', () => {
       expect(duration).toBeLessThan(100); // Should be fast (indexed)
     });
 
-    test('should have artistId index on artworks', async () => {
+    test('should have artist_id index on artworks', async () => {
       const artist = await prisma.artist.create({
         data: { name: `Index Test ${Date.now()}` }
       });
 
       await prisma.artwork.create({
         data: {
-          artistId: artist.id,
-          medium1: 'Test'
+          artist_id: artist.id,
+          medium: 'Test'
         }
       });
 
       const start = Date.now();
       await prisma.artwork.findMany({
-        where: { artistId: artist.id }
+        where: { artist_id: artist.id }
       });
       const duration = Date.now() - start;
       expect(duration).toBeLessThan(100); // Should be fast (indexed)
 
       // Cleanup
       await prisma.artwork.deleteMany({
-        where: { artistId: artist.id }
+        where: { artist_id: artist.id }
       });
       await prisma.artist.delete({ where: { id: artist.id } });
     });
