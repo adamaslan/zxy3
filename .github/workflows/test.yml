@@ -66,6 +66,11 @@ jobs:
           NODE_ENV: test
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zxy_test
 
+      # Build runs after the tests but before coverage, so the known-red
+      # coverage gate does not skip it. Real test failures still block it.
+      - name: Build application
+        run: npm run build
+
       - name: Generate coverage report
         # --forceExit: the suite finishes and prints the coverage table, but
         # lingering open handles (db/redis clients) otherwise keep the
@@ -82,9 +87,6 @@ jobs:
           files: ./coverage/lcov.info
           flags: unittests
           fail_ci_if_error: false
-
-      - name: Build application
-        run: npm run build
 
   e2e:
     name: E2E Tests (Cypress)
