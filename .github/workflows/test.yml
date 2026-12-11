@@ -49,6 +49,13 @@ jobs:
           NODE_ENV: test
           SKIP_REDIS_TESTS: "true"
 
+      - name: Apply database migrations
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'CREATE SEQUENCE IF NOT EXISTS unique_rowid_seq; CREATE OR REPLACE FUNCTION unique_rowid() RETURNS BIGINT LANGUAGE plpgsql AS $f$ BEGIN RETURN nextval('"'"'unique_rowid_seq'"'"'); END; $f$;'
+          for f in $(ls prisma/migrations/*/migration.sql | sort); do echo "Applying $f"; psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zxy_test
+
       - name: Run integration tests
         run: npm run test:integration --if-present
         env:
