@@ -95,7 +95,7 @@ describe('Schema Migration (P01)', () => {
 
     test('should have no duplicate artist names', async () => {
       const duplicates = await prisma.$queryRaw`
-        SELECT name, COUNT(*) as count FROM artists
+        SELECT LOWER(name) AS lowered_name, COUNT(*) as count FROM artists
         GROUP BY LOWER(name)
         HAVING COUNT(*) > 1
       `;
