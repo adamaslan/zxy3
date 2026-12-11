@@ -67,7 +67,10 @@ jobs:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zxy_test
 
       - name: Generate coverage report
-        run: npm run test:coverage --if-present
+        # --forceExit: the suite finishes and prints the coverage table, but
+        # lingering open handles (db/redis clients) otherwise keep the
+        # process alive and the step never exits.
+        run: npm run test:coverage --if-present -- --forceExit
         env:
           NODE_ENV: test
           SKIP_REDIS_TESTS: "true"
