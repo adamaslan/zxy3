@@ -4,6 +4,7 @@ import { useRouter } from "next/router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { setQueryParam } from "../../lib/archiveQuery";
 import Layout from "../../components/layout";
+import ArchiveGraph from "../../components/ArchiveGraph";
 import HighlightText from "../../components/HighlightText";
 import archiveStyles from "../../styles/archive.module.css";
 import {
@@ -26,7 +27,7 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
   const year = typeof router.query.year === "string" ? router.query.year : "all";
   const type = typeof router.query.type === "string" ? router.query.type : "all";
   const artist = typeof router.query.artist === "string" ? router.query.artist : "all";
-  const view = router.query.view === "timeline" ? "timeline" : "grid";
+  const view = ["timeline", "graph"].includes(router.query.view) ? router.query.view : "grid";
 
   function setParam(name, value) {
     const query = setQueryParam(router.query, name, value);
@@ -38,7 +39,7 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
 
   const searchResults = useMemo(() => searchExhibitions(q), [q]);
 
-  const filtered = shows.filter((show) => {
+  const filtered = useMemo(() => shows.filter((show) => {
     if (year !== "all" && show.year !== Number(year)) return false;
     if (type !== "all" && show.type !== type) return false;
     if (
@@ -50,7 +51,7 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
       return false;
     if (q && !searchResults.has(show.slug)) return false;
     return true;
-  });
+  }), [shows, year, artist, type, q, searchResults]);
 
   const activeFilters = [
     q && { label: `Search: “${q}”`, clear: () => setParam("q", "") },
@@ -125,6 +126,13 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
                 onClick={() => setParam("view", "timeline")}
               >
                 Timeline
+              </button>
+              <button
+                style={view === "graph" ? styles.viewActive : styles.viewButton}
+                aria-pressed={view === "graph"}
+                onClick={() => setParam("view", "graph")}
+              >
+                Graph
               </button>
             </div>
           </div>
@@ -210,6 +218,8 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
                 );
               })}
             </div>
+          ) : view === "graph" ? (
+            <ArchiveGraph key={JSON.stringify([q, year, artist, type])} shows={filtered} preferSample={activeFilters.length === 0} />
           ) : (
             <TimelineView shows={filtered} covers={covers} q={q} searchResults={searchResults} />
           )}
