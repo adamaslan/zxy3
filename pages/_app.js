@@ -9,7 +9,7 @@ BigInt.prototype.toJSON = function() {
   return this.toString();
 };
 
-const shareImage = "https://zxygallery.com/zxy-three-axes-share.png";
+const shareImage = "https://zxygallery.com/1-zxy-three-axes-share.png";
 
 export default function App({ Component, pageProps, router }) {
   return (
