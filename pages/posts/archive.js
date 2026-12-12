@@ -72,10 +72,6 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
           name="description"
           content="A complete archive of all ZXY Gallery exhibitions and artists, Bushwick Brooklyn"
         />
-        <meta
-          property="og:image"
-          content="https://res.cloudinary.com/adamaslan/image/upload/v1666992137/ZXY%20/zxy-logo_cos9hl.jpg"
-        />
       </Head>
 
       <div className={archiveStyles.timesArchive}>
