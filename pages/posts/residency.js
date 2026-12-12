@@ -2,6 +2,7 @@ import Link from "next/link";
 import Head from "next/head";
 import Layout from "../../components/layout";
 import styles from "../../styles/layout.module.css";
+import residencyStyles from "../../styles/residency.module.css";
 
 export default function Residency() {
   return (
@@ -18,9 +19,9 @@ export default function Residency() {
           content="https://res.cloudinary.com/adamaslan/image/upload/v1666992137/ZXY%20/zxy-logo_cos9hl.jpg"
         />
       </Head>
-      <article>
-        <div className={styles.gridcontainer4}>
-          <div className={styles.gridcontainer5}>
+      <article className={residencyStyles.residency}>
+        <div className={`${styles.gridcontainer4} ${residencyStyles.outer}`}>
+          <div className={`${styles.gridcontainer5} ${residencyStyles.inner}`}>
             <h2>ZXY Gallery presents:</h2>
             <h1>Artist Residency</h1>
 
