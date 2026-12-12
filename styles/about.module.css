@@ -1,0 +1,11 @@
+.about {
+  font-family: "Times New Roman", Times, serif;
+}
+
+.about h1 {
+  font-weight: 700;
+}
+
+.about :is(h2, h3, p, a) {
+  font-weight: 400;
+}
