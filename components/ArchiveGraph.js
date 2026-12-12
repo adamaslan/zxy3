@@ -153,4 +153,4 @@ export default function ArchiveGraph({ shows, preferSample = true }) {
       </div>}
     </section>
   );
-            }
+          }
