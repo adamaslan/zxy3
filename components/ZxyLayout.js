@@ -1,7 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
 import { EB_Garamond } from "next/font/google";
-import SilverSphereArtwork from "./SilverSphere";
 import styles from "../styles/zxy.module.css";
 
 // EB Garamond is loaded here (self-hosted by Next at build time) so it looks the same for every visitor.
@@ -17,7 +16,7 @@ export function ZxyHeader({ showBall = true }) {
   return (
       <header className={`${garamond.className} ${styles.header}`}>
         <Link href="/" className={styles.brand} aria-label="ZXY Gallery home">
-          {showBall && <span className={styles.headerBall} aria-hidden="true"><SilverSphereArtwork /></span>}
+          {showBall && <span className={styles.headerBall} aria-hidden="true" />}
           <span className={styles.displayWordmark}>ZXY Gallery</span>
         </Link>
         <nav aria-label="Main navigation" className={styles.nav}>
