@@ -1,29 +1,42 @@
-const { archiveGraphData, exhibitionGraph, sampleGraph } = require('../../lib/archiveGraph');
+const { archiveGraphData, exhibitionGraph, overviewGraph } = require('../../lib/archiveGraph');
+const { loadExhibitions } = require('../../lib/loadExhibitions');
 
-test('builds only recorded artist links, not performer links, and deduplicates artists', () => {
+test('deduplicates people and records all distinct artist, performer and explicit credits', () => {
   const data = archiveGraphData([{ slug: 'show-a', title: 'Show A', artists: [
     { name: null, instagram: 'a_handle' }, { name: 'Artist A', instagram: 'a_handle' }, {},
-  ], performers: [{ name: 'Performer' }] }]);
+  ], performers: [{ name: 'Performer' }, { name: 'Artist A', instagram: 'a_handle', role: 'Musician' }] }]);
   const graph = exhibitionGraph(data, 'show-a');
-  expect(graph.nodes.map(({ label }) => label)).toEqual(['Show A', 'Artist A']);
-  expect(graph.edges).toEqual([['show:show-a', 'artist:a-handle']]);
+  expect(graph.nodes.map(({ label }) => label)).toEqual(['Show A', 'Artist A', 'Performer']);
+  expect(graph.edges).toEqual([['show:show-a', 'artist:a-handle'], ['show:show-a', 'artist:performer']]);
+  expect(graph.nodes[1].roles).toEqual(['Artist','Musician']);
 });
 
-test('uses the source-backed sample only where those connections still exist', () => {
-  const data = archiveGraphData([{ slug: 'incipient-ferality', title: 'Incipient Ferality', artists: [
-    { name: 'Jared Friedman', instagram: 'jaredfriedman' }, { name: 'Somebody else' },
-  ] }]);
-  expect(sampleGraph(data).edges).toEqual([['show:incipient-ferality', 'artist:jaredfriedman']]);
-  expect(sampleGraph(archiveGraphData([])).nodes).toEqual([]);
+test('overview renders the full network: every exhibition, every credited person, every link', () => {
+  const shows = loadExhibitions();
+  const data = archiveGraphData(shows);
+  const graph = overviewGraph(data);
+  expect(graph.pageCount).toBe(1);
+  expect(graph.nodes.filter(n => n.kind === 'exhibition').map(n => n.id)).toEqual(shows.map(s => `show:${s.slug}`));
+  const people = graph.nodes.filter(n => n.kind === 'artist');
+  expect(people).toHaveLength(data.byPerson.size);
+  expect(people.every(n => n.quiet && n.roles.length > 0)).toBe(true);
+  const expectedEdges = [];
+  for (const [slug, show] of data.byShow) for (const key of show.artists.keys()) expectedEdges.push([`show:${slug}`, `artist:${key}`]);
+  expect(graph.edges).toEqual(expectedEdges);
+  const ids = new Set(graph.nodes.map(n => n.id));
+  for (const [from, to] of graph.edges) { expect(ids.has(from)).toBe(true); expect(ids.has(to)).toBe(true); }
+  for (const node of graph.nodes) for (const [x, y] of [node.desktop, node.mobile]) {
+    expect(x).toBeGreaterThanOrEqual(0); expect(x).toBeLessThanOrEqual(100);
+    expect(y).toBeGreaterThanOrEqual(0); expect(y).toBeLessThanOrEqual(100);
+  }
+  expect(overviewGraph(data)).toEqual(graph);
+  expect(exhibitionGraph(data, 'holiday-market-2022').nodes).toHaveLength(1);
 });
 
-test('pages long artist lists without losing any links, and keeps an isolated show', () => {
-  const artists = Array.from({ length: 11 }, (_, i) => ({ name: `Artist ${i}` }));
-  const data = archiveGraphData([{ slug: 'long', title: 'Long', artists }, { slug: 'empty', title: 'Empty' }]);
-  const first = exhibitionGraph(data, 'long');
-  const second = exhibitionGraph(data, 'long', 1);
-  expect(first.pageCount).toBe(2);
-  expect(new Set([...first.edges, ...second.edges].map(([, id]) => id)).size).toBe(11);
-  expect(exhibitionGraph(data, 'empty').nodes).toHaveLength(1);
-  expect(exhibitionGraph(data, 'empty').edges).toEqual([]);
+test('show pages retain every recorded person, including long credits', () => {
+  const data = archiveGraphData(loadExhibitions());
+  for (const [slug, show] of data.byShow) {
+    const pages = Array.from({ length: exhibitionGraph(data, slug).pageCount }, (_, i) => exhibitionGraph(data, slug, i));
+    expect(pages.flatMap(p=>p.edges.map(([, id]) => id))).toEqual([...show.artists.keys()].map(id=>`artist:${id}`));
+  }
 });
