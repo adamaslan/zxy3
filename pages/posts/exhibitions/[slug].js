@@ -12,7 +12,7 @@ import {
   slugifyArtist,
 } from "../../../lib/exhibitions";
 
-export default function ExhibitionPage({ exhibition, photos, newer, older, related, cover, ogImage }) {
+export default function ExhibitionPage({ exhibition, photos, newer, older, related, cover }) {
   const title = `${exhibition.title} — ZXY Gallery`;
   const description =
     exhibition.description ||
@@ -27,7 +27,6 @@ export default function ExhibitionPage({ exhibition, photos, newer, older, relat
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description.slice(0, 300)} />
         <meta property="og:type" content="article" />
-        {ogImage && <meta property="og:image" content={ogImage} />}
       </Head>
 
       <article>
@@ -174,8 +173,7 @@ export async function getStaticProps({ params }) {
       older,
       related: getRelatedExhibitions(params.slug),
       cover,
-      // og:image needs an absolute URL for share previews to resolve
-      ogImage: cover && cover.startsWith("/") ? `https://zxygallery.com${cover}` : cover,
+
     },
   };
 }

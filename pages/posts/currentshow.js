@@ -14,10 +14,6 @@ export default function CurrentShows() {
           name="description"
           content="ZXY Gallery spring exhibition Horizonality — exploring soil horizons as an exhibition metaphor, Bushwick Brooklyn"
         />
-        <meta
-          property="og:image"
-          content="/horizon1.jpg"
-        />
       </Head>
       <article>
         <div className={styles.gridcontainer4}>

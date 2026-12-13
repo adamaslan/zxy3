@@ -14,10 +14,6 @@ export default function Residency() {
           name="description"
           content="The ZXY Gallery Artist Residency — studio space, curatorial support, and a technology-focused program for emerging artists in Bushwick, Brooklyn"
         />
-        <meta
-          property="og:image"
-          content="https://res.cloudinary.com/adamaslan/image/upload/v1666992137/ZXY%20/zxy-logo_cos9hl.jpg"
-        />
       </Head>
       <article className={residencyStyles.residency}>
         <div className={`${styles.gridcontainer4} ${residencyStyles.outer}`}>

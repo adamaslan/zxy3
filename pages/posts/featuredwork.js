@@ -14,10 +14,6 @@ export default function FeaturedWork() {
             name="description"
             content="Hear about this exquisite work for sale at ZXY"
           />
-          <meta
-            property="og:image"
-            content="https://res.cloudinary.com/adamaslan/image/upload/v1666992137/ZXY%20/zxy-logo_cos9hl.jpg"
-          />
         </Head>
         <div className={styles.gridcontainer4}>
     
