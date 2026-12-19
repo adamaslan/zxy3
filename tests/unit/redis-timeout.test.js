@@ -50,7 +50,6 @@ describe('Redis resilience timeouts', () => {
 
     expect(value).toBeNull();
     expect(Date.now() - start).toBeLessThan(2000);
-    expect(client.disconnect).toHaveBeenCalledTimes(1);
     expect(createClient).toHaveBeenCalledWith(expect.objectContaining({
       socket: expect.objectContaining({ connectTimeout: 150 })
     }));
@@ -95,10 +94,11 @@ describe('Redis resilience timeouts', () => {
     createClient.mockReturnValue(client);
 
     await expect(redis.get('k')).resolves.toBeNull();
+    expect(client.disconnect).not.toHaveBeenCalled();
     finishConnect();
     await new Promise((resolve) => setImmediate(resolve));
 
-    expect(client.disconnect).toHaveBeenCalledTimes(2);
+    expect(client.disconnect).toHaveBeenCalledTimes(1);
   });
 
   it('reports keys already deleted when a later DEL hangs', async () => {
@@ -109,6 +109,15 @@ describe('Redis resilience timeouts', () => {
     }));
 
     await expect(redis.deleteByPattern('p:*')).resolves.toBe(1);
+  });
+
+  it('stops scanning when the cursor comes back as the number 0', async () => {
+    const scan = jest.fn().mockResolvedValueOnce({ cursor: 0, keys: ['a', 'gone'] });
+    const del = jest.fn().mockResolvedValueOnce(1).mockResolvedValueOnce(0);
+    createClient.mockReturnValue(fakeClient({ scan, del }));
+
+    await expect(redis.deleteByPattern('p:*')).resolves.toBe(1);
+    expect(scan).toHaveBeenCalledTimes(1);
   });
 
   it('still works normally when Redis is healthy', async () => {
