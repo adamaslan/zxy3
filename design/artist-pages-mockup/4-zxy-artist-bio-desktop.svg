@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800"><rect width="1280" height="800" fill="#fff"/>
+<text x="40" y="58" font-size="34" fill="#d11" font-family="Brush Script MT, Brush Script Std, cursive" font-style="italic">Zxy Gallery</text>
+<text x="240" y="148" font-size="44" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Artist Name</text>
+<text x="240" y="180" font-size="18" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >Nationality, 19XX-20XX</text>
+<text x="240" y="218" font-size="15" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" font-weight="bold">Bio</text>
+<text x="290" y="218" font-size="15" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Works</text>
+<text x="360" y="218" font-size="15" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Exhibitions</text>
+<text x="464" y="218" font-size="15" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Press</text>
+<rect x="240" y="268" width="240" height="300" fill="#e6e6e6"/><text x="360.0" y="418.0" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Artist photo</text>
+<text x="240" y="593" font-size="13" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" font-style="italic">Artist Name, Work Title, 20XX</text>
+<text x="520" y="283" font-size="17" fill="#222" font-family="EB Garamond, Garamond, Georgia, serif" >Artist Name (placeholder biography) was born in [city, year] and lives and</text>
+<text x="520" y="309" font-size="17" fill="#222" font-family="EB Garamond, Garamond, Georgia, serif" >works in [city]. Their work moves between [medium] and [medium], and has</text>
+<text x="520" y="335" font-size="17" fill="#222" font-family="EB Garamond, Garamond, Georgia, serif" >been shown at ZXY Gallery and elsewhere. Replace this paragraph with the</text>
+<text x="520" y="361" font-size="17" fill="#222" font-family="EB Garamond, Garamond, Georgia, serif" >artist's real biography supplied by the gallery.</text>
+<text x="520" y="387" font-size="17" fill="#222" font-family="EB Garamond, Garamond, Georgia, serif" ></text>
+<text x="520" y="413" font-size="17" fill="#222" font-family="EB Garamond, Garamond, Georgia, serif" >A second paragraph can cover training, influences and collections.</text>
+<text x="520" y="488" font-size="14" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">CHRONOLOGY (PDF)</text>
+</svg>

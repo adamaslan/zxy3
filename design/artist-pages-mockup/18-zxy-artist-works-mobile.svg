@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="900"><rect width="390" height="900" fill="#fff"/>
+<text x="20" y="50" font-size="28" fill="#d11" font-family="Brush Script MT, Brush Script Std, cursive" font-style="italic">Zxy Gallery</text>
+<text x="20" y="106" font-size="32" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Artist Name</text>
+<text x="20" y="132" font-size="15" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >Nationality, 19XX-20XX</text>
+<text x="20" y="162" font-size="14" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Bio</text>
+<text x="62.18" y="162" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" font-weight="bold">Works</text>
+<text x="122.96000000000001" y="162" font-size="14" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Exhibitions</text>
+<text x="215.36" y="162" font-size="14" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Press</text>
+<rect x="20" y="202" width="170" height="170" fill="#e6e6e6"/><text x="105.0" y="287.0" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Image</text>
+<text x="20" y="394" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Series 1, 20XX</text>
+<rect x="200" y="202" width="170" height="170" fill="#e6e6e6"/><text x="285.0" y="287.0" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Image</text>
+<text x="200" y="394" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Series 2, 20XX</text>
+<rect x="20" y="427" width="170" height="170" fill="#e6e6e6"/><text x="105.0" y="512.0" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Image</text>
+<text x="20" y="619" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Series 3, 20XX</text>
+<rect x="200" y="427" width="170" height="170" fill="#e6e6e6"/><text x="285.0" y="512.0" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Image</text>
+<text x="200" y="619" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Series 4, 20XX</text>
+<rect x="20" y="652" width="170" height="170" fill="#e6e6e6"/><text x="105.0" y="737.0" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Image</text>
+<text x="20" y="844" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Series 5, 20XX</text>
+<rect x="200" y="652" width="170" height="170" fill="#e6e6e6"/><text x="285.0" y="737.0" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Image</text>
+<text x="200" y="844" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Series 6, 20XX</text>
+</svg>

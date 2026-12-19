@@ -1,0 +1,55 @@
+.residency {
+  font-family: "Times New Roman", Times, serif;
+}
+
+@media (max-width: 768px) {
+  .residency .outer {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .residency .inner {
+    display: block;
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .residency .inner > h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+  }
+
+  .residency .inner > h1 {
+    margin: 0 0 1rem;
+    font-size: 1.85rem;
+    line-height: 1.12;
+  }
+
+  .residency .inner > h3 {
+    margin: 1.35rem 0 0.4rem;
+    font-size: 1.12rem;
+    line-height: 1.25;
+  }
+
+  .residency .inner > p,
+  .residency .inner > ul {
+    margin: 0;
+  }
+
+  .residency .inner > ul {
+    padding-inline-start: 1.3rem;
+  }
+
+  .residency .inner li + li {
+    margin-block-start: 0.35rem;
+  }
+
+  .residency .inner > br {
+    display: none;
+  }
+
+  .residency .inner > h3:last-child {
+    padding-block-start: 1rem;
+    border-block-start: 1px solid #dedad6;
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="900"><rect width="390" height="900" fill="#fff"/>
+<text x="20" y="50" font-size="28" fill="#d11" font-family="Brush Script MT, Brush Script Std, cursive" font-style="italic">Zxy Gallery</text>
+<text x="20" y="106" font-size="32" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Artist Name</text>
+<text x="20" y="132" font-size="15" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >Nationality, 19XX-20XX</text>
+<text x="20" y="162" font-size="14" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Bio</text>
+<text x="62.18" y="162" font-size="14" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Works</text>
+<text x="122.96000000000001" y="162" font-size="14" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Exhibitions</text>
+<text x="215.36" y="162" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" font-weight="bold">Press</text>
+<rect x="20" y="202" width="150" height="95" fill="#e6e6e6"/><text x="95.0" y="249.5" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Image</text>
+<text x="185" y="227" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Article title here</text>
+<text x="185" y="247" font-size="12" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >Outlet, Month DD, 2026</text>
+<rect x="20" y="312" width="150" height="95" fill="#e6e6e6"/><text x="95.0" y="359.5" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Image</text>
+<text x="185" y="337" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Article title here</text>
+<text x="185" y="357" font-size="12" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >Outlet, Month DD, 2026</text>
+<rect x="20" y="422" width="150" height="95" fill="#e6e6e6"/><text x="95.0" y="469.5" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Image</text>
+<text x="185" y="447" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Article title here</text>
+<text x="185" y="467" font-size="12" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >Outlet, Month DD, 2026</text>
+</svg>

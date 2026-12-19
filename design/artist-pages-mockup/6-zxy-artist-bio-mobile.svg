@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="900"><rect width="390" height="900" fill="#fff"/>
+<text x="20" y="50" font-size="28" fill="#d11" font-family="Brush Script MT, Brush Script Std, cursive" font-style="italic">Zxy Gallery</text>
+<text x="20" y="106" font-size="32" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" >Artist Name</text>
+<text x="20" y="132" font-size="15" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" >Nationality, 19XX-20XX</text>
+<text x="20" y="162" font-size="14" fill="#111" font-family="EB Garamond, Garamond, Georgia, serif" font-weight="bold">Bio</text>
+<text x="62.18" y="162" font-size="14" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Works</text>
+<text x="122.96000000000001" y="162" font-size="14" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Exhibitions</text>
+<text x="215.36" y="162" font-size="14" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">Press</text>
+<rect x="20" y="202" width="200" height="250" fill="#e6e6e6"/><text x="120.0" y="327.0" text-anchor="middle" font-size="13" fill="#888" font-family="EB Garamond, Garamond, Georgia, serif">Artist photo</text>
+<text x="20" y="472" font-size="12" fill="#666" font-family="EB Garamond, Garamond, Georgia, serif" font-style="italic">Artist Name, Work Title, 20XX</text>
+<text x="20" y="507" font-size="15" fill="#222" font-family="EB Garamond, Garamond, Georgia, serif" >Artist Name (placeholder biography) was</text>
+<text x="20" y="529" font-size="15" fill="#222" font-family="EB Garamond, Garamond, Georgia, serif" >born in [city, year] and lives and works</text>
+<text x="20" y="551" font-size="15" fill="#222" font-family="EB Garamond, Garamond, Georgia, serif" >in [city]. Replace with the artist's real</text>
+<text x="20" y="573" font-size="15" fill="#222" font-family="EB Garamond, Garamond, Georgia, serif" >biography supplied by the gallery.</text>
+<text x="20" y="622" font-size="13" fill="#00e" font-family="EB Garamond, Garamond, Georgia, serif" text-decoration="underline">CHRONOLOGY (PDF)</text>
+</svg>

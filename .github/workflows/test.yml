@@ -49,16 +49,37 @@ jobs:
           NODE_ENV: test
           SKIP_REDIS_TESTS: "true"
 
+      - name: Create test database schema
+        run: |
+          # The Prisma schema targets CockroachDB (provider = "cockroachdb"),
+          # but CI runs postgres:15. Generate DDL from the schema and map the
+          # Cockroach-only STRING types to Postgres equivalents.
+          npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > /tmp/schema_ci.sql
+          sed -E -e 's/STRING\(([0-9]+)\)/VARCHAR(\1)/g' -e 's/STRING\[\]/TEXT[]/g' -e 's/\bSTRING\b/TEXT/g' /tmp/schema_ci.sql > /tmp/schema_pg.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f /tmp/schema_pg.sql
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zxy_test
+
       - name: Run integration tests
         run: npm run test:integration --if-present
         env:
           NODE_ENV: test
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zxy_test
 
+      # Build runs after the tests but before coverage, so the known-red
+      # coverage gate does not skip it. Real test failures still block it.
+      - name: Build application
+        run: npm run build
+
       - name: Generate coverage report
-        run: npm run test:coverage --if-present
+        # --forceExit: the suite finishes and prints the coverage table, but
+        # lingering open handles (db/redis clients) otherwise keep the
+        # process alive and the step never exits.
+        run: npm run test:coverage --if-present -- --forceExit
         env:
           NODE_ENV: test
+          SKIP_REDIS_TESTS: "true"
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zxy_test
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v3
@@ -66,9 +87,6 @@ jobs:
           files: ./coverage/lcov.info
           flags: unittests
           fail_ci_if_error: false
-
-      - name: Build application
-        run: npm run build
 
   e2e:
     name: E2E Tests (Cypress)
