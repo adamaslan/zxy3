@@ -94,7 +94,6 @@ const MUSEUMS = [
   { name: "Felix Art Show", slug: "felix-art-show", city: "Los Angeles", country: "USA", type: "art_fair" },
 ]
 
-const METRIC_WINDOWS = ['7d', '30d', '90d']
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
 
@@ -105,27 +104,6 @@ function toSlug(name) {
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
     .trim()
-}
-
-function randomInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min
-}
-
-async function seedMetrics(artistId) {
-  for (const window of METRIC_WINDOWS) {
-    await prisma.artistMetrics.upsert({
-      where: { artistId_metricWindow: { artistId, metricWindow: window } },
-      update: {},
-      create: {
-        artistId,
-        metricWindow: window,
-        viewCount: randomInt(10, 300),
-        searchFrequency: randomInt(5, 100),
-        marketMentions: randomInt(0, 50),
-        computedAt: new Date(),
-      },
-    })
-  }
 }
 
 // ─── SEED ─────────────────────────────────────────────────────────────────────
@@ -147,7 +125,6 @@ async function main() {
         comprehend_tags: [],
       },
     })
-    await seedMetrics(artist.id)
   }
   console.log(`✅ ${ARTISTS.length} artists seeded\n`)
 
@@ -165,7 +142,6 @@ async function main() {
         comprehend_tags: ['emerging artist'],
       },
     })
-    await seedMetrics(artist.id)
   }
   console.log(`✅ ${TEMPEST_ARTISTS.length} Tempest artists seeded\n`)
 
