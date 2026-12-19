@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { artistCountText, stageCountText, trendingStatusText, hasMatchingServerArtists as hasMatchingServerArtistList } from '../../lib/artistDisplay';
+import { withDeadline } from '../../lib/withDeadline';
 
 const CAREER_STAGES = ['all', 'emerging artist', 'mid-career artist', 'established artist', 'late-career artist'];
 
@@ -465,15 +466,6 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
 const EMPTY_STAGE_COUNTS = CAREER_STAGES.slice(1).reduce((acc, s) => ({ ...acc, [s]: 0 }), {});
 
 const SSR_QUERY_TIMEOUT_MS = 10000;
-
-// Prisma does not bound a query once sent; reject so the fallback below runs.
-function withDeadline(promise, ms) {
-  let timer;
-  const deadline = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`query timed out after ${ms}ms`)), ms);
-  });
-  return Promise.race([promise, deadline]).finally(() => clearTimeout(timer));
-}
 
 export async function getServerSideProps() {
   try {
