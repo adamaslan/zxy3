@@ -70,12 +70,12 @@ async function handler(req, res) {
     // Format response
     const formattedArtwork = {
       id: artwork.id.toString(),
-      artistId: artwork.artistId.toString(),
+      artistId: artwork.artist_id.toString(),
       artist: artwork.artist.name,
-      medium1: artwork.medium1,
-      medium2: artwork.medium2,
-      priceRange: artwork.priceRange,
-      sourceId: artwork.sourceId?.toString() || null,
+      medium1: artwork.medium,
+      medium2: artwork.medium_secondary,
+      priceRange: artwork.price_range,
+      sourceId: null,
       createdAt: artwork.createdAt,
       updatedAt: artwork.updatedAt
     };

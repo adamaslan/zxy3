@@ -45,13 +45,13 @@ async function handler(req, res) {
     const where = {};
 
     if (artistId) {
-      where.artistId = BigInt(artistId);
+      where.artist_id = BigInt(artistId);
     }
 
     if (search) {
       where.OR = [
-        { medium1: { contains: search, mode: 'insensitive' } },
-        { medium2: { contains: search, mode: 'insensitive' } }
+        { medium: { contains: search, mode: 'insensitive' } },
+        { medium_secondary: { contains: search, mode: 'insensitive' } }
       ];
     }
 
@@ -76,11 +76,11 @@ async function handler(req, res) {
     // Format response
     const formattedArtworks = artworks.map(artwork => ({
       id: artwork.id.toString(),
-      artistId: artwork.artistId.toString(),
+      artistId: artwork.artist_id.toString(),
       artist: artwork.artist.name,
-      medium1: artwork.medium1,
-      medium2: artwork.medium2,
-      priceRange: artwork.priceRange,
+      medium1: artwork.medium,
+      medium2: artwork.medium_secondary,
+      priceRange: artwork.price_range,
       createdAt: artwork.createdAt,
       updatedAt: artwork.updatedAt
     }));
