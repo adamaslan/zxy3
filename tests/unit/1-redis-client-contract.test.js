@@ -63,7 +63,7 @@ test('wraps real operation results and scans every page of a pattern', async () 
   client.ping.mockResolvedValue('PONG');
   client.info.mockResolvedValueOnce('# Stats\r\nhits:17\r\nrole:master\r\njunk\r\n\r\n').mockResolvedValueOnce(null);
   client.get.mockResolvedValueOnce('value').mockResolvedValueOnce(null);
-  client.del.mockResolvedValueOnce(1).mockResolvedValueOnce(0);
+  client.del.mockResolvedValueOnce(1).mockResolvedValueOnce(0).mockResolvedValue(1);
   client.exists.mockResolvedValueOnce(1).mockResolvedValueOnce(0);
   client.scan.mockResolvedValueOnce({ cursor: '3', keys: ['art:1', 'art:2'] }).mockResolvedValueOnce({ cursor: '0' });
   await expect(redis.isConnected()).resolves.toBe(true);
