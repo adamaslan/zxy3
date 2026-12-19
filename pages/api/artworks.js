@@ -40,8 +40,8 @@ async function handler(req, res) {
         },
         metrics: {
           select: {
-            search_hits: true,
-            profile_views: true,
+            searchHits: true,
+            profileViews: true,
           }
         }
       },
