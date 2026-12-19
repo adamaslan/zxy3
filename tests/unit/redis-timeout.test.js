@@ -87,6 +87,30 @@ describe('Redis resilience timeouts', () => {
     await expect(redis.isConnected()).resolves.toBe(false);
   });
 
+  it('closes a connection that completes after the deadline', async () => {
+    let finishConnect;
+    const client = fakeClient({
+      connect: jest.fn(() => new Promise((resolve) => { finishConnect = resolve; })),
+    });
+    createClient.mockReturnValue(client);
+
+    await expect(redis.get('k')).resolves.toBeNull();
+    finishConnect();
+    await new Promise((resolve) => setImmediate(resolve));
+
+    expect(client.disconnect).toHaveBeenCalledTimes(2);
+  });
+
+  it('reports keys already deleted when a later DEL hangs', async () => {
+    const del = jest.fn().mockResolvedValueOnce(1).mockImplementation(NEVER);
+    createClient.mockReturnValue(fakeClient({
+      scan: jest.fn().mockResolvedValue({ cursor: '0', keys: ['a', 'b'] }),
+      del,
+    }));
+
+    await expect(redis.deleteByPattern('p:*')).resolves.toBe(1);
+  });
+
   it('still works normally when Redis is healthy', async () => {
     createClient.mockReturnValue(fakeClient());
 

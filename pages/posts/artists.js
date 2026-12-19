@@ -112,7 +112,7 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
   const [artists, setArtists] = useState(initialArtists || []);
   const [total, setTotal] = useState(totalCount || 0);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(initialFailed ? 'Could not load artists. Please try again.' : null);
   const [retryTick, setRetryTick] = useState(0);
   // true when the backend could not be read - counts are then unknown, not zero
   const [loadFailed, setLoadFailed] = useState(!!initialFailed);
