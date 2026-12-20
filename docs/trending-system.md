@@ -82,11 +82,9 @@ Query params: `window` (7d/30d/90d), `limit` (default 100), `offset` (default 0)
 
 ### Manual Script
 
-```bash
-npm run trending   # node ../artist-db/cockroach-db/scripts/run-trending-ranks.js
-```
+This repository has no `trending` npm script. The runner lived outside it, in `../artist-db`.
 
-Runs `computeAllTrending` directly (bypasses cron, no Redis, no auth). Used for one-off computation.
+Ranking only updates existing `artist_metrics` rows (cron and `run-now` included). Nothing in this repository creates those rows, so a new database shows empty trending lists until something else inserts them.
 
 ---
 
@@ -104,7 +102,7 @@ Runs `computeAllTrending` directly (bypasses cron, no Redis, no auth). Used for 
 - Fetches top 10 for selected window
 - Window tabs: 7d / 30d / 90d
 - Shows: rank number, name, career badge, score, view count
-- Empty state: `No trending data yet. Run: npm run trending`
+- Empty state: `No trending data yet.`
 
 ---
 
@@ -352,3 +350,5 @@ export async function register() {
   }
 }
 ```
+
+<!-- model-stamp: Claude Sonnet 5.5 (claude-sonnet-5-5) | session d2410a85 | 2026-12-20 | editor -->

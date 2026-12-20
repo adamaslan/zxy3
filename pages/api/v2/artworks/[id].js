@@ -19,6 +19,7 @@ import { prisma } from '../../../../prisma/globalprisma';
 import { successResponse } from '../../../../lib/api/handlers';
 import { withRedisCache } from '../../../../lib/middleware/redisCache';
 import { withRateLimit } from '../../../../lib/middleware/rateLimit';
+import { detailCacheKey } from '../../../../lib/artworkKeys';
 
 async function handler(req, res) {
   try {
@@ -95,7 +96,7 @@ async function handler(req, res) {
 const cachedHandler = withRedisCache(handler, {
   ttl: 3600,
   key: 'artworks:detail',
-  keyGenerator: (req) => `artworks:detail:${parseInt(req.query.id, 10) || 'invalid'}`
+  keyGenerator: (req) => detailCacheKey(req.query.id)
 });
 
 export default withRateLimit(cachedHandler, { windowMs: 60_000, max: 60, routeKey: 'artworks-v2-detail' });
