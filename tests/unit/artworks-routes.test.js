@@ -7,8 +7,8 @@ const { getArtworksSchema } = require('../../lib/api/validators');
 
 describe('artwork cache keys', () => {
   it('does not give a malformed id the key of a real one', () => {
-    expect(detailCacheKey('12abc')).toBe('artworks:detail:invalid');
-    expect(detailCacheKey('12')).toBe('artworks:detail:12');
+    expect(detailCacheKey('12abc')).toBe('artworks:detail:v2:invalid');
+    expect(detailCacheKey('12')).toBe('artworks:detail:v2:12');
   });
 
   it('keeps large ids distinct', () => {
@@ -22,6 +22,17 @@ describe('artwork cache keys', () => {
     expect(listCacheKey({ search: 'all' })).not.toBe(listCacheKey({}));
     expect(listCacheKey({ search: 'oil paint' }))
       .not.toBe(listCacheKey({ search: 'oilpaint' }));
+  });
+});
+
+describe('list cache key pagination', () => {
+  it('reads numbers as the handler does', () => {
+    expect(listCacheKey({ limit: '1e1' })).toBe(listCacheKey({ limit: '10' }));
+    expect(listCacheKey({ offset: '1e1' })).not.toBe(listCacheKey({ offset: '1' }));
+  });
+
+  it('gives an invalid request no valid key', () => {
+    expect(listCacheKey({ limit: '5abc' })).toBe('artworks:list:v2:invalid');
   });
 });
 
