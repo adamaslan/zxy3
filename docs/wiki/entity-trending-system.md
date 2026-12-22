@@ -20,7 +20,7 @@ The trending system tracks artist engagement (profile views, search frequency, m
 - API endpoint: `/api/v2/trending/artists`
 - Admin endpoints: `/api/v2/admin/cron/trending/*`
 - Cron scheduler: `lib/cron/trendingCron.js`
-- Scripts: `npm run trending` (manual runner)
+- Scripts: none in this repository; nothing here creates `artist_metrics` rows
 
 **Who uses it**:
 - Frontend: `/trending` page (full leaderboard)
@@ -257,7 +257,7 @@ function stopTrendingCron() {
 }
 ```
 
-**Note**: Cron is **not auto-started** on server boot. Must be explicitly started via `/api/v2/admin/cron/trending/start` or `npm run trending`.
+**Note**: Cron is **not auto-started** on server boot. Must be explicitly started via `/api/v2/admin/cron/trending/start`.
 
 ### Redis Caching
 
@@ -363,3 +363,5 @@ return results;
 - API reference: `docs/API_V2.md` (GET /api/v2/trending/artists)
 - System doc: `docs/trending-system.md` (detailed walkthrough)
 - Scalability: `docs/TRENDING_SCALABILITY_IMPLEMENTATION.md`
+
+<!-- model-stamp: Claude Sonnet 5.5 (claude-sonnet-5-5) | session d2410a85 | 2026-12-20 | editor -->

@@ -4,6 +4,7 @@
 
 import { prisma } from '../../prisma/globalprisma'
 import { withRateLimit } from '../../lib/middleware/rateLimit'
+import { toPublicMetrics } from '../../lib/artworkKeys'
 
 async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -40,8 +41,8 @@ async function handler(req, res) {
         },
         metrics: {
           select: {
-            search_hits: true,
-            profile_views: true,
+            searchHits: true,
+            profileViews: true,
           }
         }
       },
@@ -54,6 +55,7 @@ async function handler(req, res) {
       const serialized = artists.map(a => ({
         ...a,
         id: a.id.toString(),
+        metrics: toPublicMetrics(a.metrics),
         artworks: a.artworks.map(aw => ({
           ...aw,
           id: aw.id.toString(),

@@ -7,7 +7,7 @@
  * Query Parameters:
  * - limit: number (1-100, default 20)
  * - offset: number (default 0)
- * - artistId: number (optional, filter by artist)
+ * - artistId: decimal string (optional, filter by artist)
  * - search: string (optional, search by medium)
  *
  * Response:
@@ -26,6 +26,7 @@ import { successResponse } from '../../../../lib/api/handlers';
 import { getArtworksSchema } from '../../../../lib/api/validators';
 import { withRedisCache } from '../../../../lib/middleware/redisCache';
 import { withRateLimit } from '../../../../lib/middleware/rateLimit';
+import { listCacheKey } from '../../../../lib/artworkKeys';
 
 async function handler(req, res) {
   try {
@@ -45,13 +46,13 @@ async function handler(req, res) {
     const where = {};
 
     if (artistId) {
-      where.artistId = BigInt(artistId);
+      where.artist_id = BigInt(artistId);
     }
 
     if (search) {
       where.OR = [
-        { medium1: { contains: search, mode: 'insensitive' } },
-        { medium2: { contains: search, mode: 'insensitive' } }
+        { medium: { contains: search, mode: 'insensitive' } },
+        { medium_secondary: { contains: search, mode: 'insensitive' } }
       ];
     }
 
@@ -76,11 +77,11 @@ async function handler(req, res) {
     // Format response
     const formattedArtworks = artworks.map(artwork => ({
       id: artwork.id.toString(),
-      artistId: artwork.artistId.toString(),
+      artistId: artwork.artist_id.toString(),
       artist: artwork.artist.name,
-      medium1: artwork.medium1,
-      medium2: artwork.medium2,
-      priceRange: artwork.priceRange,
+      medium1: artwork.medium,
+      medium2: artwork.medium_secondary,
+      priceRange: artwork.price_range,
       createdAt: artwork.createdAt,
       updatedAt: artwork.updatedAt
     }));
@@ -106,21 +107,10 @@ async function handler(req, res) {
   }
 }
 
-function sanitizeCacheSegment(value) {
-  if (!value) return '';
-  return String(value).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-}
-
 const cachedHandler = withRedisCache(handler, {
   ttl: 3600,
   key: 'artworks:list',
-  keyGenerator: (req) => {
-    const limit = parseInt(req.query.limit, 10) || 20;
-    const offset = parseInt(req.query.offset, 10) || 0;
-    const artistId = parseInt(req.query.artistId, 10) || 'all';
-    const search = sanitizeCacheSegment(req.query.search) || 'all';
-    return `artworks:list:${limit}:${offset}:${artistId}:${search}`;
-  }
+  keyGenerator: (req) => listCacheKey(req.query)
 });
 
 export default withRateLimit(cachedHandler, { windowMs: 60_000, max: 60, routeKey: 'artworks-v2-list' });

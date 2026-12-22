@@ -432,8 +432,7 @@ export default function ArtistsPage({ initialArtists, totalCount, initialStageCo
                 </div>
               ) : trending.length === 0 ? (
                 <div style={{ color: '#aaa', fontSize: '0.85rem', textAlign: 'center', padding: '1rem' }}>
-                  {trendingStatusText(false)}<br />
-                  <span style={{ fontSize: '0.75rem' }}>Run: <code>npm run trending</code></span>
+                  {trendingStatusText(false)}
                 </div>
               ) : (
                 trending.map((a, i) => <TrendingRow key={a.artistId} artist={a} rank={i + 1} />)

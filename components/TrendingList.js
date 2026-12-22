@@ -4,7 +4,6 @@
  * Displays a list of trending artists with rankings, scores, and metrics
  */
 
-import Link from 'next/link';
 import styles from './TrendingList.module.css';
 
 /**
@@ -100,9 +99,7 @@ function ArtistCard({ artist }) {
       </div>
 
       <div className={styles.cardBody}>
-        <Link href={`/artists/${artist.artistId}`}>
-          <h3 className={styles.artistName}>{artist.name}</h3>
-        </Link>
+        <h3 className={styles.artistName}>{artist.name}</h3>
 
         <MetricsBar
           viewCount={artist.metrics?.viewCount ?? 0}
@@ -111,19 +108,19 @@ function ArtistCard({ artist }) {
         />
 
         <div className={styles.links}>
-          {artist.portfolioUrl && (
-            <a href={artist.portfolioUrl} target="_blank" rel="noopener noreferrer" className={styles.link}>
+          {artist.links?.website && (
+            <a href={artist.links?.website} target="_blank" rel="noopener noreferrer" className={styles.link}>
               Portfolio
             </a>
           )}
-          {artist.instagramHandle && (
+          {artist.links?.instagram && (
             <a
-              href={`https://instagram.com/${artist.instagramHandle.replace('@', '')}`}
+              href={`https://instagram.com/${artist.links?.instagram.replace('@', '')}`}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.link}
             >
-              {artist.instagramHandle}
+              {artist.links?.instagram}
             </a>
           )}
         </div>
