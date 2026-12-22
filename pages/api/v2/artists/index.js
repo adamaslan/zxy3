@@ -126,9 +126,12 @@ async function handler(req, res) {
     console.error('Error fetching artists:', error);
     const statusCode = error.statusCode || 500;
     const code = error.code || 'INTERNAL_ERROR';
+    const message = statusCode >= 500
+      ? 'Internal server error'
+      : (error.message || 'Request failed');
     res.status(statusCode).json({
       status: 'error',
-      error: { message: error.message || 'Internal server error', code }
+      error: { message, code }
     });
   }
 }
