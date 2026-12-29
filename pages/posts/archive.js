@@ -215,7 +215,7 @@ export default function Archive({ shows, covers, photoCounts, artists, years, ty
               })}
             </div>
           ) : view === "graph" ? (
-            <ArchiveGraph key={JSON.stringify([q, year, artist, type])} shows={filtered} preferSample={activeFilters.length === 0} />
+            <ArchiveGraph key={JSON.stringify([q, year, artist, type])} shows={filtered} photoCounts={photoCounts} />
           ) : (
             <TimelineView shows={filtered} covers={covers} q={q} searchResults={searchResults} />
           )}
